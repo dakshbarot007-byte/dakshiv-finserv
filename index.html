@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dakshiv Finserv Login</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+body{margin:0;background:#f4f5f8;font-family:Arial,sans-serif;display:grid;place-items:center;min-height:100vh}
+.card{background:white;padding:28px;border-radius:16px;width:85%;max-width:360px;box-shadow:0 5px 25px #0001}
+h2{color:#a47a29;text-align:center}
+p{text-align:center;color:#666}
+input,button{box-sizing:border-box;width:100%;padding:13px;margin-top:13px;border-radius:8px;font-size:15px}
+input{border:1px solid #ddd}
+button{background:#a47a29;color:white;border:0;font-weight:bold}
+#message{font-size:14px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="card">
+<h2>DAKSHIV FINSERV</h2>
+<p>Grow With Us.</p>
+<h3>Secure Login</h3>
+<input id="email" type="email" placeholder="Email address">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p id="message"></p>
+</div>
+
+<script>
+const SUPABASE_URL = "https://eldlukslebsrncoytsrg.supabase.co";
+const SUPABASE_KEY = "sb_publishable_KLKkwyi1-m_yrvvX2O4wZQ_ayuh-kaZ";
+const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+async function login(){
+ const msg = document.getElementById("message");
+ msg.textContent = "Checking login...";
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+
+ const {data,error} = await client.auth.signInWithPassword({email,password});
+ if(error){msg.textContent = error.message;return;}
+
+ const {data:profile,error:profileError} = await client
+ .from("profiles")
+ .select("full_name,role,approval_status")
+ .eq("id",data.user.id)
+ .single();
+
+ if(profileError){msg.textContent="Login successful, but profile check failed: "+profileError.message;return;}
+
+ if(profile.role==="admin" && profile.approval_status==="approved"){
+   document.querySelector(".card").innerHTML="<h2>DAKSHIV FINSERV</h2><h3>Welcome Admin</h3><p>"+(profile.full_name||"Admin")+"</p><p>Admin login successful.</p><button onclick='logout()'>Logout</button>";
+ }else if(profile.role==="partner" && profile.approval_status==="approved"){
+   document.querySelector(".card").innerHTML="<h2>DAKSHIV FINSERV</h2><h3>Welcome Partner</h3><p>Partner login successful.</p><button onclick='logout()'>Logout</button>";
+ }else{
+   msg.textContent="Your account is pending approval. Please contact Admin.";
+ }
+}
+
+async function logout(){
+ await client.auth.signOut();
+ location.reload();
+}
+</script>
+</body>
+</html>
