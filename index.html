@@ -1,68 +1,317 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dakshiv Finserv Login</title>
+<title>Dakshiv Finserv Portal</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-body{margin:0;background:#f4f5f8;font-family:Arial,sans-serif;display:grid;place-items:center;min-height:100vh}
-.card{background:white;padding:28px;border-radius:16px;width:85%;max-width:360px;box-shadow:0 5px 25px #0001}
-h2{color:#a47a29;text-align:center}
-p{text-align:center;color:#666}
-input,button{box-sizing:border-box;width:100%;padding:13px;margin-top:13px;border-radius:8px;font-size:15px}
-input{border:1px solid #ddd}
-button{background:#a47a29;color:white;border:0;font-weight:bold}
-#message{font-size:14px;line-height:1.5}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5f8;font-family:Arial,sans-serif;color:#202536}
+header{background:#17243a;color:white;padding:18px}
+header h2{color:#e5bd69;margin:0}
+header p{margin:5px 0 0;color:#ddd}
+main{max-width:1100px;margin:auto;padding:16px}
+.card{background:white;border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 2px 10px #0001}
+input,select,textarea,button{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:7px;font-size:15px}
+button{background:#a77b2b;color:white;border:0;font-weight:bold;cursor:pointer}
+button.secondary{background:#34445e}
+button.danger{background:#a83232}
+nav{display:flex;gap:7px;overflow:auto;padding:8px 0}
+nav button{min-width:max-content;width:auto;padding:10px 14px}
+.hidden{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{background:#f8f2e7;padding:14px;border-radius:9px}
+.stat strong{display:block;font-size:23px;color:#8b641f;margin-top:5px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:9px;border-bottom:1px solid #eee;vertical-align:top}
+.tablewrap{overflow-x:auto}
+h3{color:#8b641f}
+small{color:#666}
+#message{white-space:pre-wrap;color:#a83232}
 </style>
 </head>
 <body>
-<div class="card">
+<header>
 <h2>DAKSHIV FINSERV</h2>
 <p>Grow With Us.</p>
+</header>
+
+<main>
+<section id="login" class="card">
 <h3>Secure Login</h3>
 <input id="email" type="email" placeholder="Email address">
 <input id="password" type="password" placeholder="Password">
 <button onclick="login()">Login</button>
 <p id="message"></p>
+</section>
+
+<section id="app" class="hidden">
+<div class="card">
+<strong id="welcome"></strong>
+<button class="secondary" onclick="logout()">Logout</button>
 </div>
 
+<nav id="adminNav" class="hidden">
+<button onclick="showTab('home')">Dashboard</button>
+<button onclick="showTab('partners')">Partners</button>
+<button onclick="showTab('leads')">Leads</button>
+<button onclick="showTab('offers')">Offers</button>
+<button onclick="showTab('announcements')">Announcements</button>
+<button onclick="showTab('payouts')">Payouts</button>
+</nav>
+
+<nav id="partnerNav" class="hidden">
+<button onclick="showTab('myhome')">Dashboard</button>
+<button onclick="showTab('myleads')">My Leads</button>
+<button onclick="showTab('newlead')">Submit Lead</button>
+<button onclick="showTab('myoffers')">Bank Offers</button>
+<button onclick="showTab('myannouncements')">Announcements</button>
+<button onclick="showTab('mypayouts')">My Payouts</button>
+</nav>
+
+<div id="content"></div>
+</section>
+</main>
+
 <script>
-const SUPABASE_URL = "https://eldlukslebsrncoytsrg.supabase.co";
-const SUPABASE_KEY = "sb_publishable_KLKkwyi1-m_yrvvX2O4wZQ_ayuh-kaZ";
-const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const SUPABASE_URL="https://eldlukslebsrncoytsrg.supabase.co";
+const SUPABASE_KEY="sb_publishable_KLKkwyi1-m_yrvvX2O4wZQ_ayuh-kaZ";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let currentUser=null;
+let profile=null;
+
+const el=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const msg=t=>{el("message").textContent=t};
+const money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
 
 async function login(){
- const msg = document.getElementById("message");
- msg.textContent = "Checking login...";
- const email = document.getElementById("email").value.trim();
- const password = document.getElementById("password").value;
+ msg("Checking login...");
+ const email=el("email").value.trim();
+ const password=el("password").value;
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error){msg(error.message);return}
+ currentUser=data.user;
+ await startApp();
+}
 
- const {data,error} = await client.auth.signInWithPassword({email,password});
- if(error){msg.textContent = error.message;return;}
+async function startApp(){
+ const {data,error}=await db.from("profiles")
+ .select("id,full_name,phone,role,approval_status,partner_code")
+ .eq("id",currentUser.id).single();
 
- const {data:profile,error:profileError} = await client
- .from("profiles")
- .select("full_name,role,approval_status")
- .eq("id",data.user.id)
- .single();
+ if(error){msg("Profile error: "+error.message);return}
+ profile=data;
 
- if(profileError){msg.textContent="Login successful, but profile check failed: "+profileError.message;return;}
+ if(profile.approval_status!=="approved"){
+   await db.auth.signOut();
+   el("app").classList.add("hidden");
+   el("login").classList.remove("hidden");
+   msg("Your account is pending approval. Contact Admin.");
+   return;
+ }
 
- if(profile.role==="admin" && profile.approval_status==="approved"){
-   document.querySelector(".card").innerHTML="<h2>DAKSHIV FINSERV</h2><h3>Welcome Admin</h3><p>"+(profile.full_name||"Admin")+"</p><p>Admin login successful.</p><button onclick='logout()'>Logout</button>";
- }else if(profile.role==="partner" && profile.approval_status==="approved"){
-   document.querySelector(".card").innerHTML="<h2>DAKSHIV FINSERV</h2><h3>Welcome Partner</h3><p>Partner login successful.</p><button onclick='logout()'>Logout</button>";
+ el("login").classList.add("hidden");
+ el("app").classList.remove("hidden");
+ el("welcome").textContent="Welcome "+(profile.full_name||profile.role);
+ if(profile.role==="admin"){
+   el("adminNav").classList.remove("hidden");
+   el("partnerNav").classList.add("hidden");
+   showTab("home");
+ }else if(profile.role==="partner"){
+   el("partnerNav").classList.remove("hidden");
+   el("adminNav").classList.add("hidden");
+   showTab("myhome");
  }else{
-   msg.textContent="Your account is pending approval. Please contact Admin.";
+   msg("Account role is not recognized.");
  }
 }
 
 async function logout(){
- await client.auth.signOut();
+ await db.auth.signOut();
  location.reload();
 }
+
+function showTab(tab){
+ const c=el("content");
+ c.innerHTML='<div class="card"><p>Loading...</p></div>';
+ const actions={
+ home:adminHome,partners:partners,leads:leads,offers:offers,
+ announcements:announcements,payouts:payouts,
+ myhome:partnerHome,myleads:myLeads,newlead:newLead,
+ myoffers:myOffers,myannouncements:myAnnouncements,mypayouts:myPayouts
+ };
+ if(actions[tab]) actions[tab]();
+}
+
+function table(headers,rows){
+ return '<div class="tablewrap"><table><thead><tr>'+
+ headers.map(x=>'<th>'+x+'</th>').join('')+
+ '</tr></thead><tbody>'+
+ (rows.length?rows.join(""):'<tr><td colspan="'+headers.length+'">No records found</td></tr>')+
+ '</tbody></table></div>';
+}
+
+async function adminHome(){
+ const [p,l,o,a,y]=await Promise.all([
+ db.from("profiles").select("id",{count:"exact",head:true}).eq("role","partner"),
+ db.from("leads").select("id",{count:"exact",head:true}),
+ db.from("offers").select("id",{count:"exact",head:true}).eq("active",true),
+ db.from("profiles").select("id",{count:"exact",head:true}).eq("role","partner").eq("approval_status","pending"),
+ db.from("payouts").select("payable_amount").eq("approved",true)
+ ]);
+ const total=(y.data||[]).reduce((s,r)=>s+Number(r.payable_amount||0),0);
+ el("content").innerHTML='<div class="card"><h3>Admin Dashboard</h3><div class="grid">'+
+ stat("Partners",p.count)+stat("Total Leads",l.count)+
+ stat("Active Offers",o.count)+stat("Pending Partners",a.count)+
+ stat("Approved Payouts",money(total))+
+ '</div></div><div class="card"><p>Manage your partners, customer leads, bank offers and payouts from the menu above.</p></div>';
+}
+function stat(label,value){
+ return '<div class="stat">'+esc(label)+'<strong>'+esc(value??0)+'</strong></div>';
+}
+
+async function partners(){
+ const {data,error}=await db.from("profiles")
+ .select("id,full_name,phone,role,approval_status,partner_code,created_at")
+ .eq("role","partner").order("created_at",{ascending:false});
+ if(error){el("content").innerHTML=error.message;return}
+ const rows=(data||[]).map(p=>'<tr><td>'+esc(p.full_name)+'</td><td>'+esc(p.phone)+'</td><td>'+esc(p.partner_code)+'</td><td>'+esc(p.approval_status)+'</td><td>'+
+ (p.approval_status!=="approved"?'<button onclick="approvePartner(\''+p.id+'\')">Approve</button>':'<button class="danger" onclick="rejectPartner(\''+p.id+'\')">Reject</button>')+
+ '</td></tr>');
+ el("content").innerHTML='<div class="card"><h3>Partner Management</h3>'+
+ table(["Name","Phone","Partner Code","Status","Action"],rows)+'</div>';
+}
+
+async function approvePartner(id){
+ const {error}=await db.from("profiles").update({approval_status:"approved"}).eq("id",id);
+ if(error){alert(error.message);return} partners();
+}
+async function rejectPartner(id){
+ if(!confirm("Reject this partner?"))return;
+ const {error}=await db.from("profiles").update({approval_status:"rejected"}).eq("id",id);
+ if(error){alert(error.message);return} partners();
+}
+
+async function leads(){
+ const {data,error}=await db.from("leads").select("*").order("created_at",{ascending:false});
+ if(error){el("content").innerHTML=error.message;return}
+ const rows=(data||[]).map(x=>'<tr><td>'+esc(x.customer_name)+'</td><td>'+esc(x.phone)+'</td><td>'+esc(x.product_type)+'</td><td>'+esc(x.bank_name)+'</td><td>'+esc(x.status)+'</td><td><select id="s'+x.id+'">'+
+ ["New Lead","Login","Under Process","Approved","Disbursed","Rejected"].map(s=>'<option '+(s===x.status?'selected':'')+'>'+s+'</option>').join("")+
+ '</select><button onclick="updateLead(\''+x.id+'\')">Save</button></td></tr>');
+ el("content").innerHTML='<div class="card"><h3>All Leads</h3>'+table(["Customer","Phone","Product","Bank","Status","Update"],rows)+'</div>';
+}
+async function updateLead(id){
+ const status=el("s"+id).value;
+ const {error}=await db.from("leads").update({status}).eq("id",id);
+ if(error){alert(error.message);return} alert("Lead updated");leads();
+}
+
+async function offers(){
+ const {data,error}=await db.from("offers").select("*").order("created_at",{ascending:false});
+ if(error){el("content").innerHTML=error.message;return}
+ const rows=(data||[]).map(x=>'<tr><td>'+esc(x.title)+'</td><td>'+esc(x.lender)+'</td><td>'+esc(x.product_type)+'</td><td>'+esc(x.active)+'</td><td><button onclick="toggleOffer(\''+x.id+'\','+(!x.active)+')">Change Status</button></td></tr>');
+ el("content").innerHTML='<div class="card"><h3>Add Bank / NBFC Offer</h3>'+
+ '<input id="ot" placeholder="Offer title"><input id="ol" placeholder="Bank / NBFC name"><input id="op" placeholder="Product type"><textarea id="od" placeholder="Offer details"></textarea><button onclick="addOffer()">Publish Offer</button></div>'+
+ '<div class="card"><h3>Offers</h3>'+table(["Title","Lender","Product","Active","Action"],rows)+'</div>';
+}
+async function addOffer(){
+ const v={title:el("ot").value.trim(),lender:el("ol").value.trim(),product_type:el("op").value.trim(),details:el("od").value.trim(),active:true};
+ if(!v.title||!v.lender){alert("Enter title and lender");return}
+ const {error}=await db.from("offers").insert(v);
+ if(error){alert(error.message);return} offers();
+}
+async function toggleOffer(id,active){
+ const {error}=await db.from("offers").update({active}).eq("id",id);
+ if(error){alert(error.message);return} offers();
+}
+
+async function announcements(){
+ const {data,error}=await db.from("announcement").select("*").order("created_at",{ascending:false});
+ if(error){el("content").innerHTML=error.message;return}
+ const rows=(data||[]).map(x=>'<tr><td>'+esc(x.title)+'</td><td>'+esc(x.body)+'</td><td>'+esc(x.published)+'</td><td><button onclick="toggleAnnouncement(\''+x.id+'\','+(!x.published)+')">Change</button></td></tr>');
+ el("content").innerHTML='<div class="card"><h3>Publish Announcement</h3><input id="at" placeholder="Title"><textarea id="ab" placeholder="Announcement message"></textarea><button onclick="addAnnouncement()">Publish</button></div><div class="card"><h3>All Announcements</h3>'+table(["Title","Message","Published","Action"],rows)+'</div>';
+}
+async function addAnnouncement(){
+ const title=el("at").value.trim(),body=el("ab").value.trim();
+ if(!title||!body){alert("Enter title and message");return}
+ const {error}=await db.from("announcement").insert({title,body,published:true});
+ if(error){alert(error.message);return} announcements();
+}
+async function toggleAnnouncement(id,published){
+ const {error}=await db.from("announcement").update({published}).eq("id",id);
+ if(error){alert(error.message);return} announcements();
+}
+
+async function payouts(){
+ const {data,error}=await db.from("payouts").select("*").order("created_at",{ascending:false});
+ if(error){el("content").innerHTML=error.message;return}
+ const {data:ps}=await db.from("profiles").select("id,full_name").eq("role","partner");
+ const names={};(ps||[]).forEach(p=>names[p.id]=p.full_name);
+ const rows=(data||[]).map(x=>'<tr><td>'+esc(names[x.partner_id]||x.partner_id)+'</td><td>'+money(x.gross_amount)+'</td><td>'+esc(x.share_percent)+'%</td><td>'+money(x.payable_amount)+'</td><td>'+esc(x.approved)+'</td><td><button onclick="approvePayout(\''+x.id+'\')">Approve</button></td></tr>');
+ el("content").innerHTML='<div class="card"><h3>Create Partner Payout</h3><select id="pp"><option value="">Select Partner</option>'+
+ (ps||[]).map(p=>'<option value="'+p.id+'">'+esc(p.full_name||p.id)+'</option>').join("")+
+ '</select><input id="pl" placeholder="Lead ID (UUID)"><input id="pg" type="number" placeholder="Gross amount"><input id="sp" type="number" placeholder="Partner share %"><button onclick="addPayout()">Create Payout</button><small>Payable amount is calculated automatically.</small></div>'+
+ '<div class="card"><h3>Payout Records</h3>'+table(["Partner","Gross","Share","Payable","Approved","Action"],rows)+'</div>';
+}
+async function addPayout(){
+ const partner_id=el("pp").value,lead_id=el("pl").value.trim();
+ const gross_amount=Number(el("pg").value),share_percent=Number(el("sp").value);
+ if(!partner_id||!lead_id||gross_amount<=0||share_percent<0||share_percent>100){alert("Check partner, lead ID, gross amount and share percentage");return}
+ const payable_amount=Number((gross_amount*share_percent/100).toFixed(2));
+ const {error}=await db.from("payouts").insert({partner_id,lead_id,gross_amount,share_percent,payable_amount,approved:false});
+ if(error){alert(error.message);return} payouts();
+}
+async function approvePayout(id){
+ const {error}=await db.from("payouts").update({approved:true}).eq("id",id);
+ if(error){alert(error.message);return} payouts();
+}
+
+async function partnerHome(){
+ const [l,p]=await Promise.all([
+ db.from("leads").select("id",{count:"exact",head:true}).eq("partner_id",currentUser.id),
+ db.from("payouts").select("payable_amount").eq("partner_id",currentUser.id).eq("approved",true)
+ ]);
+ const total=(p.data||[]).reduce((s,r)=>s+Number(r.payable_amount||0),0);
+ el("content").innerHTML='<div class="card"><h3>Partner Dashboard</h3><div class="grid">'+stat("My Leads",l.count)+stat("Approved Payout",money(total))+'</div><p>Welcome, '+esc(profile.full_name||"Partner")+'</p><p>Partner Code: '+esc(profile.partner_code||"Not assigned")+'</p></div>';
+}
+async function myLeads(){
+ const {data,error}=await db.from("leads").select("*").order("created_at",{ascending:false});
+ if(error){el("content").innerHTML=error.message;return}
+ const rows=(data||[]).map(x=>'<tr><td>'+esc(x.customer_name)+'</td><td>'+esc(x.phone)+'</td><td>'+esc(x.product_type)+'</td><td>'+esc(x.bank_name)+'</td><td>'+esc(x.status)+'</td></tr>');
+ el("content").innerHTML='<div class="card"><h3>My Leads</h3>'+table(["Customer","Phone","Product","Bank","Status"],rows)+'</div>';
+}
+function newLead(){
+ el("content").innerHTML='<div class="card"><h3>Submit New Lead</h3><input id="cn" placeholder="Customer name"><input id="cp" placeholder="Customer phone"><input id="ct" placeholder="Product type (Home Loan, Personal Loan...)"><input id="cb" placeholder="Bank / NBFC name"><textarea id="note" placeholder="Notes"></textarea><button onclick="submitLead()">Submit Lead</button></div>';
+}
+async function submitLead(){
+ const v={partner_id:currentUser.id,customer_name:el("cn").value.trim(),phone:el("cp").value.trim(),product_type:el("ct").value.trim(),bank_name:el("cb").value.trim(),status:"New Lead",note:el("note").value.trim()};
+ if(!v.customer_name||!v.phone){alert("Enter customer name and phone");return}
+ const {error}=await db.from("leads").insert(v);
+ if(error){alert(error.message);return} alert("Lead submitted");showTab("myleads");
+}
+async function myOffers(){
+ const {data,error}=await db.from("offers").select("title,lender,product_type,details").eq("active",true);
+ if(error){el("content").innerHTML=error.message;return}
+ el("content").innerHTML='<div class="card"><h3>Active Bank Offers</h3>'+(data||[]).map(x=>'<div class="stat"><strong>'+esc(x.title)+'</strong>'+esc(x.lender)+' • '+esc(x.product_type)+'<p>'+esc(x.details)+'</p></div>').join("")+'</div>';
+}
+async function myAnnouncements(){
+ const {data,error}=await db.from("announcement").select("title,body,created_at").eq("published",true).order("created_at",{ascending:false});
+ if(error){el("content").innerHTML=error.message;return}
+ el("content").innerHTML='<div class="card"><h3>Company Announcements</h3>'+(data||[]).map(x=>'<div class="stat"><strong>'+esc(x.title)+'</strong><p>'+esc(x.body)+'</p></div>').join("")+'</div>';
+}
+async function myPayouts(){
+ const {data,error}=await db.from("payouts").select("gross_amount,share_percent,payable_amount,approved,created_at").eq("partner_id",currentUser.id).eq("approved",true).order("created_at",{ascending:false});
+ if(error){el("content").innerHTML=error.message;return}
+ const rows=(data||[]).map(x=>'<tr><td>'+money(x.gross_amount)+'</td><td>'+esc(x.share_percent)+'%</td><td>'+money(x.payable_amount)+'</td><td>Approved</td></tr>');
+ el("content").innerHTML='<div class="card"><h3>My Approved Payouts</h3>'+table(["Gross Amount","Share","Payable","Status"],rows)+'</div>';
+}
+
+db.auth.getSession().then(({data})=>{
+ if(data.session){currentUser=data.session.user;startApp()}
+});
 </script>
 </body>
 </html>
