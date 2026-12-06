@@ -3,69 +3,135 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101f36">
 <title>Dakshiv Finserv | Partner Portal</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--navy:#14243d;--blue:#2457a7;--gold:#d6a84f;--bg:#f4f6fa;--text:#202b3c;--muted:#788397;--white:#fff;--green:#16845b;--red:#c84c4c}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
-button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:8px;padding:11px 15px;background:var(--blue);color:white;font-weight:600}
-button:hover{opacity:.9}.secondary{background:#e9eef7;color:var(--navy)}.danger{background:#c84c4c}.success{background:#16845b}
-input,select,textarea{width:100%;padding:11px;border:1px solid #dce2eb;border-radius:8px;background:#fff;margin:6px 0 13px}
-textarea{min-height:85px;resize:vertical}label{font-size:13px;font-weight:600;color:#526078}
-.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#101e34,#244b7d)}
-.login-card{background:#fff;border-radius:18px;padding:30px;width:min(430px,100%);box-shadow:0 20px 60px #0003}
-.brand{font-size:25px;font-weight:800;color:var(--navy)}.brand span{color:var(--gold)}.tagline{color:var(--muted);font-size:13px;margin:6px 0 25px}
-.small{font-size:12px;color:var(--muted)}.app{display:none;min-height:100vh}
-.sidebar{position:fixed;left:0;top:0;bottom:0;width:245px;background:var(--navy);color:#fff;padding:24px 16px;overflow:auto}
-.sidebar .brand{color:#fff;font-size:22px;padding:0 10px}.sidebar .tagline{color:#b7c4d7;padding:0 10px}
-.nav-title{font-size:11px;color:#9baac0;margin:28px 10px 10px;text-transform:uppercase;letter-spacing:1px}
-.nav button{display:block;width:100%;text-align:left;background:transparent;color:#dce5f2;margin:4px 0;padding:12px;border-radius:8px}
-.nav button.active,.nav button:hover{background:#294568;color:#fff}
-.main{margin-left:245px;padding:26px;max-width:1600px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px}
-.topbar h2{margin:0;font-size:23px}.userline{color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:20px 0}
-.card,.panel{background:#fff;border-radius:13px;padding:19px;box-shadow:0 3px 15px #1b31500a}
-.metric{font-size:27px;font-weight:800;margin-top:9px;color:var(--navy)}.metric-label{font-size:13px;color:var(--muted)}
-.panel{margin:16px 0}.panel h3{margin:0 0 17px;font-size:17px}
+:root{
+ --navy:#101f36;--navy2:#172d4c;--blue:#2862b5;--blue2:#eaf1fc;
+ --gold:#d9ad5b;--gold2:#fff5df;--bg:#f3f6fb;--ink:#1c2a3d;
+ --muted:#78869a;--line:#e8edf4;--white:#fff;--green:#16845b;
+ --green2:#e8f6ef;--red:#c94c4c;--shadow:0 12px 32px rgba(24,45,76,.07)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:11px;padding:11px 16px;background:var(--blue);color:#fff;font-weight:700;transition:.18s}
+button:hover{filter:brightness(1.06);transform:translateY(-1px)}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.secondary{background:#edf2f9;color:var(--navy)}
+.success{background:var(--green)}.danger{background:var(--red)}
+input,select,textarea{width:100%;padding:12px 13px;border:1px solid #dce4ef;border-radius:10px;background:#fff;margin:7px 0 15px;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:#7da3dc;box-shadow:0 0 0 3px #2862b51a}
+textarea{min-height:90px;resize:vertical}
+label{font-size:12px;font-weight:800;color:#53647b;letter-spacing:.2px}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 80% 10%,#345c8d 0,transparent 32%),linear-gradient(135deg,#0c192d,#203f68)}
+.login-card{background:#fff;border-radius:23px;padding:32px;width:min(440px,100%);box-shadow:0 28px 80px #0004}
+.brand{font-size:23px;font-weight:900;letter-spacing:1px;color:var(--navy)}
+.brand span{color:var(--gold)}
+.tagline{color:var(--muted);font-size:12px;margin:6px 0 25px;letter-spacing:.4px}
+.small{font-size:12px;color:var(--muted);line-height:1.6}
+.login-card h2{margin:0 0 8px;font-size:25px}
+.login-card form{margin-top:22px}
+.login-card form button{width:100%;margin-top:7px;padding:13px}
+.app{display:none;min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:258px;background:linear-gradient(180deg,var(--navy),#142b49);color:#fff;padding:25px 17px;overflow:auto;z-index:8}
+.sidebar .brand{color:#fff;padding:0 10px}
+.sidebar .tagline{color:#aebdd0;padding:0 10px;margin-bottom:30px}
+.nav-title{font-size:10px;color:#8499b5;margin:27px 11px 10px;text-transform:uppercase;letter-spacing:1.5px;font-weight:800}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;color:#cbd7e6;margin:5px 0;padding:13px 12px;border-radius:11px;font-size:13px}
+.nav button .nav-icon{width:22px;text-align:center;font-size:17px}
+.nav button.active,.nav button:hover{background:#29476d;color:#fff}
+.sidebar-foot{margin-top:35px;padding:10px}
+.main{margin-left:258px;padding:30px;max-width:1700px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:27px}
+.topbar h2{margin:0;font-size:25px;letter-spacing:-.5px}
+.userline{color:var(--muted);font-size:13px;margin-top:5px}
+.top-actions{display:flex;align-items:center;gap:10px}
+.role-chip{background:var(--gold2);color:#886321;border:1px solid #f0dfb8;padding:8px 12px;border-radius:30px;font-size:10px;font-weight:900;letter-spacing:.8px}
+.menu-toggle{display:none}
+.welcome-banner{background:linear-gradient(110deg,#183454,#2b5787);color:#fff;border-radius:19px;padding:25px 27px;position:relative;overflow:hidden;box-shadow:var(--shadow);margin-bottom:20px}
+.welcome-banner:after{content:"DF";position:absolute;right:28px;top:-24px;font-size:118px;font-weight:900;color:#ffffff0d;letter-spacing:-8px}
+.welcome-banner h3{margin:0 0 8px;font-size:21px;position:relative;z-index:1}
+.welcome-banner p{margin:0;color:#d1deed;font-size:13px;position:relative;z-index:1}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:18px 0}
+.metric-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:0 5px 20px #1b315008;min-height:126px}
+.metric-card.clickable{cursor:pointer;transition:.2s}
+.metric-card.clickable:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#c9d8ed}
+.metric-top{display:flex;justify-content:space-between;align-items:center}
+.metric-icon{width:37px;height:37px;border-radius:11px;background:var(--blue2);display:grid;place-items:center;color:var(--blue);font-size:18px}
+.metric-label{font-size:12px;color:var(--muted);font-weight:700}
+.metric-value{font-size:25px;font-weight:900;margin-top:12px;color:var(--navy);letter-spacing:-.5px}
+.metric-hint{font-size:10px;color:#94a0b1;margin-top:5px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:21px;margin:17px 0;box-shadow:0 4px 18px #1b315006}
+.panel h3{margin:0 0 17px;font-size:16px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
+.panel-head h3{margin:0}
 .section{display:none}.section.active{display:block}
 .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
-.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:620px;font-size:13px}
-th,td{text-align:left;padding:12px;border-bottom:1px solid #edf0f5;vertical-align:middle}
-th{color:#6d7b90;background:#f8f9fc;font-weight:700}
-.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#edf1f7;color:#526078;font-size:11px;font-weight:700}
-.pill.green{background:#e4f5ed;color:#16845b}.pill.red{background:#fdeaea;color:#bd4444}.pill.gold{background:#fff4dc;color:#946b20}
-.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:7px 10px;font-size:11px}
-.notice{padding:12px;border-radius:8px;background:#fff5df;color:#77551b;font-size:13px;margin:12px 0}
-.empty{padding:22px;text-align:center;color:var(--muted)}
-#toast{position:fixed;bottom:20px;right:20px;background:#172b47;color:#fff;padding:13px 18px;border-radius:9px;display:none;z-index:9;max-width:90%}
-.menu-toggle{display:none}
-@media(max-width:900px){.sidebar{width:210px}.main{margin-left:210px;padding:18px}.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:650px){.sidebar{display:none;z-index:5;width:260px}.sidebar.open{display:block}.main{margin:0;padding:15px}.menu-toggle{display:block}.topbar{align-items:flex-start}.topbar h2{font-size:19px}.grid{gap:9px}.card{padding:14px}.metric{font-size:23px}.form-grid{grid-template-columns:1fr}}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:11px}
+table{width:100%;border-collapse:collapse;min-width:620px;font-size:12px}
+th,td{text-align:left;padding:13px 14px;border-bottom:1px solid #edf0f5;vertical-align:middle}
+th{color:#6d7b90;background:#f8fafd;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.55px}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#fbfcfe}
+.pill{display:inline-block;padding:6px 10px;border-radius:20px;background:#edf1f7;color:#526078;font-size:10px;font-weight:800;white-space:nowrap}
+.pill.green{background:var(--green2);color:var(--green)}
+.pill.red{background:#fdeeee;color:#bd4444}
+.pill.gold{background:var(--gold2);color:#946b20}
+.actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.actions button{padding:7px 10px;font-size:10px;border-radius:8px}
+.notice{padding:13px 14px;border-radius:11px;background:var(--gold2);color:#77551b;font-size:12px;margin:12px 0;line-height:1.6}
+.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px}
+.offer-card,.announcement-card{border:1px solid var(--line);border-radius:13px;padding:17px;margin:12px 0;background:#fff}
+.offer-card h3,.announcement-card h3{margin:0 0 9px}
+.offer-card p,.announcement-card p{font-size:13px;line-height:1.6;color:#637188;white-space:pre-wrap}
+.offer-meta{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:9px}
+.payout-highlight{background:linear-gradient(135deg,#fff9eb,#fff);border:1px solid #f1dfb9;border-radius:13px;padding:18px}
+.payout-highlight .amount{font-size:28px;font-weight:900;color:#77551b;margin:7px 0}
+.payout-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#toast{position:fixed;bottom:22px;right:22px;background:#172b47;color:#fff;padding:13px 18px;border-radius:11px;display:none;z-index:20;max-width:90%;box-shadow:var(--shadow);font-size:13px}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.main{padding:23px}}
+@media(max-width:720px){
+ .sidebar{display:none;width:275px;box-shadow:15px 0 40px #0003}.sidebar.open{display:block}
+ .main{margin:0;padding:15px 13px 30px}
+ .menu-toggle{display:inline-block;padding:9px 12px}
+ .topbar{align-items:flex-start;margin-bottom:18px}
+ .topbar h2{font-size:20px}
+ .role-chip{font-size:9px;padding:7px 9px}
+ .welcome-banner{padding:21px 18px}.welcome-banner h3{font-size:18px}
+ .grid{gap:9px;margin:13px 0}
+ .metric-card{padding:13px;min-height:112px;border-radius:13px}
+ .metric-icon{width:31px;height:31px;font-size:15px}
+ .metric-value{font-size:21px;margin-top:10px}
+ .metric-label{font-size:11px}
+ .panel{padding:15px;margin:12px 0;border-radius:13px}
+ .form-grid,.payout-grid{grid-template-columns:1fr}
+ .panel-head{align-items:flex-start}
+ .login-card{padding:25px 21px}
+}
 </style>
 </head>
 <body>
-
 <div id="loginScreen" class="login-wrap">
  <div class="login-card">
   <div class="brand">DAKSHIV <span>FINSERV</span></div>
-  <div class="tagline">Financial Associates · Grow With Us.</div>
-  <h2>Welcome Back</h2>
+  <div class="tagline">FINANCIAL ASSOCIATES · GROW WITH US.</div>
+  <h2>Welcome back</h2>
   <p class="small">Sign in to your secure partner portal.</p>
   <form id="loginForm">
-   <label>Email Address</label><input id="email" type="email" required placeholder="Enter your email">
-   <label>Password</label><input id="password" type="password" required placeholder="Enter password">
-   <button style="width:100%;margin-top:8px">Login to Portal</button>
+   <label>Email Address</label><input id="email" type="email" required placeholder="Enter your email" autocomplete="username">
+   <label>Password</label><input id="password" type="password" required placeholder="Enter password" autocomplete="current-password">
+   <button>Login to Portal</button>
   </form>
-  <div style="text-align:center;margin-top:17px">
-   <button class="secondary" onclick="showRegister()">Partner Registration</button>
-  </div>
+  <div style="text-align:center;margin-top:17px"><button class="secondary" type="button" onclick="showRegister()">Partner Registration</button></div>
   <div id="registerBox" style="display:none;margin-top:20px">
    <hr><h3>Partner Registration</h3>
    <label>Full Name</label><input id="regName" placeholder="Your full name">
-   <label>Mobile Number</label><input id="regPhone" placeholder="10 digit mobile number">
+   <label>Mobile Number</label><input id="regPhone" type="tel" placeholder="10 digit mobile number">
    <label>Email</label><input id="regEmail" type="email" placeholder="Email address">
    <label>Create Password</label><input id="regPassword" type="password" placeholder="Minimum 6 characters">
-   <button style="width:100%" onclick="registerPartner()">Submit Registration</button>
+   <button style="width:100%" type="button" onclick="registerPartner()">Submit Registration</button>
    <p class="small">Your account will require Admin approval.</p>
   </div>
   <p id="loginMsg" class="small"></p>
@@ -75,10 +141,10 @@ th{color:#6d7b90;background:#f8f9fc;font-weight:700}
 <div id="app" class="app">
  <aside class="sidebar" id="sidebar">
   <div class="brand">DAKSHIV <span>FINSERV</span></div>
-  <div class="tagline">Financial Associates · Grow With Us.</div>
-  <div class="nav-title">Main Menu</div>
+  <div class="tagline">FINANCIAL ASSOCIATES · GROW WITH US.</div>
+  <div class="nav-title">Workspace</div>
   <nav class="nav" id="nav"></nav>
-  <div style="margin-top:30px;padding:10px"><button class="secondary" style="width:100%" onclick="logout()">Logout</button></div>
+  <div class="sidebar-foot"><button class="secondary" style="width:100%" onclick="logout()">↪ &nbsp; Logout</button></div>
  </aside>
  <main class="main">
   <div class="topbar">
@@ -86,91 +152,73 @@ th{color:#6d7b90;background:#f8f9fc;font-weight:700}
     <button class="menu-toggle secondary" onclick="toggleMenu()">☰</button>
     <div><h2 id="pageTitle">Dashboard</h2><div class="userline" id="welcome"></div></div>
    </div>
-   <div class="pill gold" id="roleLabel">PORTAL</div>
+   <div class="top-actions"><div class="role-chip" id="roleLabel">PORTAL</div></div>
   </div>
-
   <section id="dashboard" class="section active">
+   <div class="welcome-banner"><h3 id="bannerTitle">Welcome to Dakshiv Finserv</h3><p id="bannerText">Your business, leads and payout updates — all in one place.</p></div>
    <div class="grid" id="metrics"></div>
-   <div class="panel"><h3>Welcome to Dakshiv Finserv</h3>
-    <p class="small">Manage your business, customer leads, lender offers and payout updates from one place.</p>
-   </div>
-   <div class="panel"><h3>Recent Leads</h3><div id="recentLeads"></div></div>
+   <div class="panel"><div class="panel-head"><h3>Recent Leads</h3><button class="secondary" onclick="showPage('leads')">View all</button></div><div id="recentLeads"></div></div>
   </section>
-
-  <section id="partners" class="section">
-   <div class="panel"><h3>Partner Management</h3><div id="partnersTable"></div></div>
-  </section>
-
+  <section id="partners" class="section"><div class="panel"><h3>Partner Management</h3><div id="partnersTable"></div></div></section>
   <section id="leads" class="section">
    <div class="panel" id="leadFormPanel">
-    <h3>Submit New Lead</h3>
+    <h3>Submit a New Lead</h3>
     <div class="form-grid">
      <div><label>Customer Name</label><input id="leadName" placeholder="Customer full name"></div>
-     <div><label>Mobile Number</label><input id="leadPhone" placeholder="Customer mobile"></div>
+     <div><label>Mobile Number</label><input id="leadPhone" type="tel" placeholder="Customer mobile"></div>
      <div><label>Loan Product</label><select id="leadProduct"><option>Home Loan</option><option>Personal Loan</option><option>Business Loan</option><option>Loan Against Property</option><option>Car Loan</option><option>Other</option></select></div>
      <div><label>Bank / NBFC</label><input id="leadBank" placeholder="Bank or lender name"></div>
     </div>
     <label>Lead Notes</label><textarea id="leadNote" placeholder="Loan requirement or other details"></textarea>
     <button onclick="submitLead()">Submit Lead</button>
    </div>
-   <div class="panel"><h3 id="leadsHeading">Lead Records</h3><div id="leadsTable"></div></div>
+   <div class="panel"><div class="panel-head"><h3 id="leadsHeading">Lead Records</h3><span class="small" id="leadCount"></span></div><div id="leadsTable"></div></div>
   </section>
-
   <section id="offers" class="section">
-   <div class="panel admin-only">
-    <h3>Add Bank / NBFC Offer</h3>
+   <div class="panel admin-only"><h3>Add Bank / NBFC Offer</h3>
     <label>Offer Title</label><input id="offerTitle" placeholder="Example: Home Loan Special Offer">
-    <div class="form-grid">
-     <div><label>Lender Name</label><input id="offerLender" placeholder="Bank / NBFC"></div>
-     <div><label>Loan Product</label><input id="offerProduct" placeholder="Home Loan / PL"></div>
-    </div>
+    <div class="form-grid"><div><label>Lender Name</label><input id="offerLender" placeholder="Bank / NBFC"></div><div><label>Loan Product</label><input id="offerProduct" placeholder="Home Loan / PL"></div></div>
     <label>Offer Details</label><textarea id="offerDetails" placeholder="Rate, eligibility, documents, etc."></textarea>
     <button onclick="addOffer()">Publish Offer</button>
    </div>
    <div class="panel"><h3>Available Bank Offers</h3><div id="offersList"></div></div>
   </section>
-
   <section id="announcements" class="section">
-   <div class="panel admin-only">
-    <h3>Publish Announcement</h3>
-    <label>Title</label><input id="annTitle" placeholder="Announcement title">
-    <label>Message</label><textarea id="annBody" placeholder="Write your announcement"></textarea>
-    <button onclick="addAnnouncement()">Publish Announcement</button>
-   </div>
+   <div class="panel admin-only"><h3>Publish Announcement</h3><label>Title</label><input id="annTitle" placeholder="Announcement title"><label>Message</label><textarea id="annBody" placeholder="Write your announcement"></textarea><button onclick="addAnnouncement()">Publish Announcement</button></div>
    <div class="panel"><h3>Company Announcements</h3><div id="annList"></div></div>
   </section>
-
   <section id="payouts" class="section">
-   <div class="panel admin-only">
-    <h3>Create Partner Payout</h3>
-    <label>Partner</label><select id="payPartner"></select>
-    <label>Lead</label><select id="payLead"></select>
-    <div class="form-grid">
-     <div><label>Gross Amount (₹)</label><input id="gross" type="number" min="0" placeholder="Gross amount"></div>
-     <div><label>Partner Share (%)</label><input id="share" type="number" min="0" max="100" placeholder="Share percentage"></div>
-    </div>
-    <button onclick="createPayout()">Create Payout</button>
-    <p class="small">Payable amount is calculated automatically from gross amount and partner share.</p>
+   <div class="panel admin-only"><h3>Create Partner Payout</h3>
+    <label>Partner</label><select id="payPartner"></select><label>Lead</label><select id="payLead"></select>
+    <div class="form-grid"><div><label>Gross Amount (₹)</label><input id="gross" type="number" min="0" placeholder="Gross amount"></div><div><label>Partner Share (%)</label><input id="share" type="number" min="0" max="100" placeholder="Share percentage"></div></div>
+    <button onclick="createPayout()">Create Payout</button><p class="small">Internal admin calculation. Partner accounts cannot view gross amount or share percentage.</p>
    </div>
-   <div class="panel"><h3 id="payoutHeading">Payout Records</h3><div id="payoutTable"></div></div>
+   <div class="panel">
+    <div class="panel-head"><h3 id="payoutHeading">Payout Records</h3><span class="small" id="payoutCount"></span></div>
+    <div id="partnerPayoutSummary"></div><div id="payoutTable"></div>
+   </div>
   </section>
  </main>
 </div>
 <div id="toast"></div>
-
 <script>
-const SUPABASE_URL = "https://eldlukslebsrncoytsrg.supabase.co";
-const SUPABASE_KEY = "sb_publishable_KLKkwyi1-m_yrvvX2O4wZQ_ayuh-kaZ";
-const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-let currentUser=null, profile=null, partnersCache=[], leadsCache=[];
-
-const $ = id => document.getElementById(id);
-const esc = v => String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const isAdmin = () => profile?.role === "admin";
-function toast(msg){$("toast").textContent=msg;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",3500)}
+const SUPABASE_URL="https://eldlukslebsrncoytsrg.supabase.co";
+const SUPABASE_KEY="sb_publishable_KLKkwyi1-m_yrvvX2O4wZQ_ayuh-kaZ";
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null,profile=null,partnersCache=[],leadsCache=[];
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const isAdmin=()=>profile?.role==="admin";
+const money=v=>"₹"+Number(v||0).toLocaleString("en-IN",{maximumFractionDigits:2});
+function toast(msg){$("toast").textContent=msg;$("toast").style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$("toast").style.display="none",3500)}
 function showRegister(){$("registerBox").style.display=$("registerBox").style.display==="none"?"block":"none"}
 function toggleMenu(){$("sidebar").classList.toggle("open")}
-function statusPill(s){let c=["approved","disbursed","active"].includes(String(s).toLowerCase())?"green":["rejected"].includes(String(s).toLowerCase())?"red":"gold";return `<span class="pill ${c}">${esc(s||"Pending")}</span>`}
+function statusPill(s){let v=String(s||"Pending").toLowerCase(),c=["approved","disbursed","active"].includes(v)?"green":["rejected"].includes(v)?"red":"gold";return `<span class="pill ${c}">${esc(s||"Pending")}</span>`}
+function metric(label,value,icon,page,hint="Tap to view details"){
+ return `<div class="metric-card ${page?"clickable":""}" ${page?`onclick="showPage('${page}')"`:""}><div class="metric-top"><div class="metric-label">${esc(label)}</div><div class="metric-icon">${icon}</div></div><div class="metric-value">${esc(value)}</div><div class="metric-hint">${page?hint:"Current overview"}</div></div>`;
+}
+function emptyBox(msg="No records found."){return `<div class="empty">${esc(msg)}</div>`}
+function emptyRow(n){return `<tr><td colspan="${n}" class="empty">No records found.</td></tr>`}
 
 $("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();$("loginMsg").textContent="Signing in...";
@@ -178,20 +226,14 @@ $("loginForm").addEventListener("submit",async e=>{
  if(error){$("loginMsg").textContent=error.message;return}
  await startApp();
 });
-
 async function registerPartner(){
  const name=$("regName").value.trim(),phone=$("regPhone").value.trim(),email=$("regEmail").value.trim(),password=$("regPassword").value;
  if(!name||!phone||!email||password.length<6){toast("Please complete all fields. Password must be 6+ characters.");return}
- const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name,phone:phone}}});
+ const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name,phone}}});
  if(error){toast(error.message);return}
- if(data.user){
-  const {error:pe}=await db.from("profiles").upsert({id:data.user.id,full_name:name,phone,role:"partner",approval_status:"pending"},{onConflict:"id"});
-  if(pe){toast("Account created. Profile setup needs database permission: "+pe.message);return}
- }
  toast("Registration submitted. Admin approval is required.");
  $("registerBox").style.display="none";
 }
-
 async function startApp(){
  const {data:{user}}=await db.auth.getUser();
  if(!user){$("loginScreen").style.display="grid";$("app").style.display="none";return}
@@ -202,28 +244,29 @@ async function startApp(){
  if(profile.approval_status!=="approved"){toast("Your account is awaiting Admin approval.");await db.auth.signOut();return}
  $("loginScreen").style.display="none";$("app").style.display="block";
  $("welcome").textContent=`Welcome, ${profile.full_name||user.email}`;
- $("roleLabel").textContent=isAdmin()?"ADMIN PANEL":"PARTNER PANEL";
+ $("roleLabel").textContent=isAdmin()?"ADMIN WORKSPACE":"PARTNER WORKSPACE";
+ $("bannerTitle").textContent=isAdmin()?"Welcome back, Admin":"Welcome to Dakshiv Finserv";
+ $("bannerText").textContent=isAdmin()?"Manage partners, customer leads, lender offers and payouts.":"Grow your business with your leads, lender offers and payout updates.";
  buildNav();await loadDashboard();showPage("dashboard");
 }
-
 function buildNav(){
  const items=isAdmin()?[
  ["dashboard","▦","Dashboard"],["partners","♙","Partners"],["leads","▤","All Leads"],["offers","◇","Bank Offers"],["announcements","▣","Announcements"],["payouts","₹","Payouts"]
  ]:[
  ["dashboard","▦","Dashboard"],["leads","＋","My Leads"],["offers","◇","Bank Offers"],["announcements","▣","Announcements"],["payouts","₹","My Payouts"]
  ];
- $("nav").innerHTML=items.map(x=>`<button id="nav_${x[0]}" onclick="showPage('${x[0]}')">${x[1]} &nbsp; ${x[2]}</button>`).join("");
+ $("nav").innerHTML=items.map(x=>`<button id="nav_${x[0]}" onclick="showPage('${x[0]}')"><span class="nav-icon">${x[1]}</span>${x[2]}</button>`).join("");
  document.querySelectorAll(".admin-only").forEach(el=>el.style.display=isAdmin()?"block":"none");
  $("leadFormPanel").style.display=isAdmin()?"none":"block";
  $("leadsHeading").textContent=isAdmin()?"All Leads":"My Leads";
- $("payoutHeading").textContent=isAdmin()?"All Partner Payouts":"My Approved Payouts";
+ $("payoutHeading").textContent=isAdmin()?"All Partner Payouts":"My Payouts";
 }
 function showPage(id){
  document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));
  $(id).classList.add("active");
  document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));
  $("nav_"+id)?.classList.add("active");
- const names={dashboard:"Dashboard",partners:"Partner Management",leads:"Lead Management",offers:"Bank Offers",announcements:"Announcements",payouts:"Payout Management"};
+ const names={dashboard:"Dashboard",partners:"Partner Management",leads:isAdmin()?"Lead Management":"My Leads",offers:"Bank Offers",announcements:"Announcements",payouts:isAdmin()?"Payout Management":"My Payouts"};
  $("pageTitle").textContent=names[id]||id;$("sidebar").classList.remove("open");
  if(id==="partners")loadPartners();
  if(id==="leads")loadLeads();
@@ -231,26 +274,33 @@ function showPage(id){
  if(id==="announcements")loadAnnouncements();
  if(id==="payouts")loadPayouts();
 }
-
 async function loadDashboard(){
- const [p,l,o,y]=await Promise.all([
-  db.from("profiles").select("id",{count:"exact",head:true}).eq("role","partner"),
-  db.from("leads").select("id",{count:"exact",head:true}),
+ const [partnerCount,offerCount,leadResult,payoutResult]=await Promise.all([
+  isAdmin()?db.from("profiles").select("id",{count:"exact",head:true}).eq("role","partner"):Promise.resolve({count:null}),
   db.from("offers").select("id",{count:"exact",head:true}).eq("active",true),
-  db.from("payouts").select("payable_amount").eq("approved",true)
+  isAdmin()?db.from("leads").select("id",{count:"exact",head:true}):db.from("leads").select("id",{count:"exact",head:true}).eq("partner_id",currentUser.id),
+  isAdmin()?db.from("payouts").select("payable_amount,approved"):db.from("payouts").select("payable_amount,approved").eq("partner_id",currentUser.id).eq("approved",true)
  ]);
- const leadQuery=isAdmin()?db.from("leads").select("*").order("created_at",{ascending:false}).limit(5):db.from("leads").select("*").eq("partner_id",currentUser.id).order("created_at",{ascending:false}).limit(5);
- const {data:recent}=await leadQuery;
- const amount=(y.data||[]).reduce((a,b)=>a+Number(b.payable_amount||0),0);
- $("metrics").innerHTML=isAdmin()?[
-  ["Total Partners",p.count??0],["Total Leads",l.count??0],["Active Offers",o.count??0],["Approved Payouts","₹"+amount.toLocaleString("en-IN")]
- ].map(x=>metric(x[0],x[1])).join(""):[
-  ["My Leads",l.count??0],["Active Offers",o.count??0],["My Payouts","₹"+amount.toLocaleString("en-IN")],["Account","Approved"]
- ].map(x=>metric(x[0],x[1])).join("");
+ const totalPayout=(payoutResult.data||[]).reduce((sum,p)=>sum+Number(p.payable_amount||0),0);
+ const recentQuery=isAdmin()?db.from("leads").select("*").order("created_at",{ascending:false}).limit(5):db.from("leads").select("*").eq("partner_id",currentUser.id).order("created_at",{ascending:false}).limit(5);
+ const {data:recent}=await recentQuery;
+ if(isAdmin()){
+  $("metrics").innerHTML=[
+   metric("Total Partners",partnerCount.count??0,"♙","partners"),
+   metric("Total Leads",leadResult.count??0,"▤","leads"),
+   metric("Active Offers",offerCount.count??0,"◇","offers"),
+   metric("Approved Payouts",money(totalPayout),"₹","payouts")
+  ].join("");
+ }else{
+  $("metrics").innerHTML=[
+   metric("My Leads",leadResult.count??0,"▤","leads","Tap to view all your leads"),
+   metric("Active Offers",offerCount.count??0,"◇","offers","View lender offers"),
+   metric("My Payouts",money(totalPayout),"₹","payouts","Tap to view payout details"),
+   metric("Account Status","Approved","✓",null)
+  ].join("");
+ }
  $("recentLeads").innerHTML=leadTable(recent||[],false);
 }
-function metric(label,value){return `<div class="card"><div class="metric-label">${label}</div><div class="metric">${esc(value)}</div></div>`}
-
 async function loadPartners(){
  const {data,error}=await db.from("profiles").select("*").eq("role","partner").order("created_at",{ascending:false});
  if(error){$("partnersTable").textContent=error.message;return}
@@ -262,37 +312,35 @@ async function approvePartner(id,status){
  const {error}=await db.from("profiles").update({approval_status:status}).eq("id",id);
  if(error){toast(error.message);return}toast("Partner status updated");loadPartners();
 }
-
 async function loadLeads(){
  let q=db.from("leads").select("*").order("created_at",{ascending:false});
  if(!isAdmin())q=q.eq("partner_id",currentUser.id);
  const {data,error}=await q;
  if(error){$("leadsTable").textContent=error.message;return}
- leadsCache=data||[];$("leadsTable").innerHTML=leadTable(leadsCache,isAdmin());
+ leadsCache=data||[];$("leadCount").textContent=`${leadsCache.length} records`;
+ $("leadsTable").innerHTML=leadTable(leadsCache,isAdmin());
  if(isAdmin())$("payLead").innerHTML=leadsCache.map(l=>`<option value="${l.id}">${esc(l.customer_name)} · ${esc(l.phone)}</option>`).join("");
 }
 function leadTable(rows,admin){
  return `<div class="table-wrap"><table><thead><tr><th>Customer</th><th>Phone</th><th>Product</th><th>Lender</th><th>Status</th>${admin?"<th>Update</th>":""}<th>Date</th></tr></thead><tbody>${
- rows.map(l=>`<tr><td>${esc(l.customer_name)}</td><td>${esc(l.phone)}</td><td>${esc(l.product_type)}</td><td>${esc(l.bank_name)}</td><td>${statusPill(l.status)}</td>${admin?`<td><select onchange="updateLead('${l.id}',this.value)">${["New Lead","Login","Under Process","Approved","Disbursed","Rejected"].map(s=>`<option ${s===l.status?"selected":""}>${s}</option>`).join("")}</select></td>`:""}<td>${new Date(l.created_at).toLocaleDateString("en-IN")}</td></tr>`).join("")||emptyRow(admin?7:6)}</tbody></table></div>`;
+ rows.map(l=>`<tr><td><b>${esc(l.customer_name)}</b></td><td>${esc(l.phone)}</td><td>${esc(l.product_type)}</td><td>${esc(l.bank_name||"—")}</td><td>${statusPill(l.status)}</td>${admin?`<td><select onchange="updateLead('${l.id}',this.value)">${["New Lead","Login","Under Process","Approved","Disbursed","Rejected"].map(s=>`<option ${s===l.status?"selected":""}>${s}</option>`).join("")}</select></td>`:""}<td>${l.created_at?new Date(l.created_at).toLocaleDateString("en-IN"):"—"}</td></tr>`).join("")||emptyRow(admin?7:6)}</tbody></table></div>`;
 }
-function emptyRow(n){return `<tr><td colspan="${n}" class="empty">No records found.</td></tr>`}
 async function submitLead(){
  const customer_name=$("leadName").value.trim(),phone=$("leadPhone").value.trim();
  if(!customer_name||!phone){toast("Customer name and phone are required.");return}
  const {error}=await db.from("leads").insert({partner_id:currentUser.id,customer_name,phone,product_type:$("leadProduct").value,bank_name:$("leadBank").value.trim(),note:$("leadNote").value.trim(),status:"New Lead"});
  if(error){toast(error.message);return}
  ["leadName","leadPhone","leadBank","leadNote"].forEach(id=>$(id).value="");
- toast("Lead submitted successfully");loadLeads();loadDashboard();
+ toast("Lead submitted successfully");await loadLeads();loadDashboard();
 }
 async function updateLead(id,status){
  const {error}=await db.from("leads").update({status}).eq("id",id);
  if(error){toast(error.message);return}toast("Lead status updated");
 }
-
 async function loadOffers(){
  const {data,error}=await db.from("offers").select("*").order("created_at",{ascending:false});
  if(error){$("offersList").textContent=error.message;return}
- $("offersList").innerHTML=(data||[]).filter(o=>isAdmin()||o.active).map(o=>`<div class="panel"><h3>${esc(o.title)}</h3><div class="pill">${esc(o.lender)}</div> <div class="pill">${esc(o.product_type)}</div><p>${esc(o.details)}</p>${isAdmin()?`<div class="actions">${statusPill(o.active?"Active":"Inactive")}<button class="secondary" onclick="toggleOffer('${o.id}',${!o.active})"> ${o.active?"Deactivate":"Activate"}</button></div>`:""}</div>`).join("")||'<div class="empty">No offers available.</div>';
+ $("offersList").innerHTML=(data||[]).filter(o=>isAdmin()||o.active).map(o=>`<div class="offer-card"><h3>${esc(o.title)}</h3><div class="offer-meta"><span class="pill">${esc(o.lender)}</span><span class="pill">${esc(o.product_type)}</span></div><p>${esc(o.details)}</p>${isAdmin()?`<div class="actions">${statusPill(o.active?"Active":"Inactive")}<button class="secondary" onclick="toggleOffer('${o.id}',${!o.active})">${o.active?"Deactivate":"Activate"}</button></div>`:""}</div>`).join("")||emptyBox("No offers available.");
 }
 async function addOffer(){
  const title=$("offerTitle").value.trim(),lender=$("offerLender").value.trim(),product_type=$("offerProduct").value.trim(),details=$("offerDetails").value.trim();
@@ -306,11 +354,10 @@ async function toggleOffer(id,active){
  const {error}=await db.from("offers").update({active}).eq("id",id);
  if(error){toast(error.message);return}loadOffers();
 }
-
 async function loadAnnouncements(){
  const {data,error}=await db.from("announcements").select("*").order("created_at",{ascending:false});
  if(error){$("annList").textContent=error.message;return}
- $("annList").innerHTML=(data||[]).filter(a=>isAdmin()||a.published).map(a=>`<div class="panel"><h3>${esc(a.title)}</h3><p>${esc(a.body)}</p><div class="actions">${statusPill(a.published?"Published":"Hidden")}${isAdmin()?`<button class="secondary" onclick="toggleAnnouncement('${a.id}',${!a.published})">${a.published?"Hide":"Publish"}</button>`:""}</div><p class="small">${new Date(a.created_at).toLocaleString("en-IN")}</p></div>`).join("")||'<div class="empty">No announcements yet.</div>';
+ $("annList").innerHTML=(data||[]).filter(a=>isAdmin()||a.published).map(a=>`<div class="announcement-card"><h3>${esc(a.title)}</h3><p>${esc(a.body)}</p><div class="actions">${statusPill(a.published?"Published":"Hidden")}${isAdmin()?`<button class="secondary" onclick="toggleAnnouncement('${a.id}',${!a.published})">${a.published?"Hide":"Publish"}</button>`:""}</div><p class="small">${new Date(a.created_at).toLocaleString("en-IN")}</p></div>`).join("")||emptyBox("No announcements yet.");
 }
 async function addAnnouncement(){
  const title=$("annTitle").value.trim(),body=$("annBody").value.trim();
@@ -323,23 +370,32 @@ async function toggleAnnouncement(id,published){
  const {error}=await db.from("announcements").update({published}).eq("id",id);
  if(error){toast(error.message);return}loadAnnouncements();
 }
-
 async function loadPayouts(){
  if(isAdmin()){
   await loadPartners();
   $("payPartner").innerHTML=partnersCache.filter(p=>p.approval_status==="approved").map(p=>`<option value="${p.id}">${esc(p.full_name)} (${esc(p.partner_code||"No ID")})</option>`).join("");
   await loadLeads();
  }
- let q=db.from("payouts").select("*").order("created_at",{ascending:false});
- if(!isAdmin())q=q.eq("partner_id",currentUser.id).eq("approved",true).select("id,partner_id,lead_id,share_percent,payable_amount,approved,created_at");
+ // Partner query deliberately excludes gross_amount and share_percent.
+ let q=isAdmin()
+  ?db.from("payouts").select("*").order("created_at",{ascending:false})
+  :db.from("payouts").select("id,lead_id,payable_amount,approved,created_at").eq("partner_id",currentUser.id).eq("approved",true).order("created_at",{ascending:false});
  const {data,error}=await q;
  if(error){$("payoutTable").textContent=error.message;return}
- $("payoutTable").innerHTML=`<div class="table-wrap"><table><thead><tr>${isAdmin()?"<th>Partner ID</th><th>Gross Amount</th>":""}<th>Share</th><th>Payable Amount</th><th>Status</th><th>Date</th></tr></thead><tbody>${
- (data||[]).map(p=>`<tr>${isAdmin()?`<td>${esc(partnersCache.find(x=>x.id===p.partner_id)?.partner_code||p.partner_id)}</td><td>₹${Number(p.gross_amount).toLocaleString("en-IN")}</td>`:""}<td>${esc(p.share_percent)}%</td><td><b>₹${Number(p.payable_amount).toLocaleString("en-IN")}</b></td><td>${isAdmin()?`${statusPill(p.approved?"Approved":"Pending")} ${p.approved?"":`<button class="success" onclick="approvePayout('${p.id}')">Approve</button>`}`:statusPill("Approved")}</td><td>${new Date(p.created_at).toLocaleDateString("en-IN")}</td></tr>`).join("")||emptyRow(isAdmin()?5:4)}</tbody></table></div>`;
+ const rows=data||[];$("payoutCount").textContent=`${rows.length} records`;
+ if(!isAdmin()){
+  const total=rows.reduce((sum,p)=>sum+Number(p.payable_amount||0),0);
+  $("partnerPayoutSummary").innerHTML=`<div class="payout-highlight"><div class="small">Total approved payable amount</div><div class="amount">${money(total)}</div><div class="small">Only your approved payout amount is shown here.</div></div>`;
+  $("payoutTable").innerHTML=rows.length?`<div class="table-wrap"><table><thead><tr><th>Payable Amount</th><th>Payment Status</th><th>Date</th></tr></thead><tbody>${rows.map(p=>`<tr><td><b>${money(p.payable_amount)}</b></td><td>${statusPill("Approved")}</td><td>${p.created_at?new Date(p.created_at).toLocaleDateString("en-IN"):"—"}</td></tr>`).join("")}</tbody></table></div>`:emptyBox("No approved payouts yet. Your approved payouts will appear here.");
+ }else{
+  $("partnerPayoutSummary").innerHTML="";
+  $("payoutTable").innerHTML=`<div class="table-wrap"><table><thead><tr><th>Partner ID</th><th>Gross Amount</th><th>Share %</th><th>Payable Amount</th><th>Status / Action</th><th>Date</th></tr></thead><tbody>${
+   rows.map(p=>`<tr><td>${esc(partnersCache.find(x=>x.id===p.partner_id)?.partner_code||p.partner_id)}</td><td>${money(p.gross_amount)}</td><td>${esc(p.share_percent)}%</td><td><b>${money(p.payable_amount)}</b></td><td>${p.approved?statusPill("Approved"):`${statusPill("Pending")} <button class="success" onclick="approvePayout('${p.id}')">Approve</button>`}</td><td>${p.created_at?new Date(p.created_at).toLocaleDateString("en-IN"):"—"}</td></tr>`).join("")||emptyRow(6)}</tbody></table></div>`;
+ }
 }
 async function createPayout(){
  const partner_id=$("payPartner").value,lead_id=$("payLead").value,gross_amount=Number($("gross").value),share_percent=Number($("share").value);
- if(!partner_id||!lead_id||gross_amount<=0||share_percent<0||share_percent>100){toast("Select partner and lead, and enter valid amounts.");return}
+ if(!partner_id||!lead_id||gross_amount<=0||!Number.isFinite(share_percent)||share_percent<0||share_percent>100){toast("Select partner and lead, and enter valid amounts.");return}
  const payable_amount=Number((gross_amount*share_percent/100).toFixed(2));
  const {error}=await db.from("payouts").insert({partner_id,lead_id,gross_amount,share_percent,payable_amount,approved:false});
  if(error){toast(error.message);return}
@@ -349,7 +405,10 @@ async function approvePayout(id){
  const {error}=await db.from("payouts").update({approved:true}).eq("id",id);
  if(error){toast(error.message);return}toast("Payout approved");loadPayouts();
 }
-async function logout(){await db.auth.signOut();currentUser=null;profile=null;$("app").style.display="none";$("loginScreen").style.display="grid"}
+async function logout(){
+ await db.auth.signOut();currentUser=null;profile=null;
+ $("app").style.display="none";$("loginScreen").style.display="grid";
+}
 db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_IN"&&session&&!profile)setTimeout(startApp,100)});
 startApp();
 </script>
