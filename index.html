@@ -2,316 +2,356 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dakshiv Finserv Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dakshiv Finserv | Partner Portal</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f4f5f8;font-family:Arial,sans-serif;color:#202536}
-header{background:#17243a;color:white;padding:18px}
-header h2{color:#e5bd69;margin:0}
-header p{margin:5px 0 0;color:#ddd}
-main{max-width:1100px;margin:auto;padding:16px}
-.card{background:white;border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 2px 10px #0001}
-input,select,textarea,button{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:7px;font-size:15px}
-button{background:#a77b2b;color:white;border:0;font-weight:bold;cursor:pointer}
-button.secondary{background:#34445e}
-button.danger{background:#a83232}
-nav{display:flex;gap:7px;overflow:auto;padding:8px 0}
-nav button{min-width:max-content;width:auto;padding:10px 14px}
-.hidden{display:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.stat{background:#f8f2e7;padding:14px;border-radius:9px}
-.stat strong{display:block;font-size:23px;color:#8b641f;margin-top:5px}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{text-align:left;padding:9px;border-bottom:1px solid #eee;vertical-align:top}
-.tablewrap{overflow-x:auto}
-h3{color:#8b641f}
-small{color:#666}
-#message{white-space:pre-wrap;color:#a83232}
+:root{--navy:#14243d;--blue:#2457a7;--gold:#d6a84f;--bg:#f4f6fa;--text:#202b3c;--muted:#788397;--white:#fff;--green:#16845b;--red:#c84c4c}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:8px;padding:11px 15px;background:var(--blue);color:white;font-weight:600}
+button:hover{opacity:.9}.secondary{background:#e9eef7;color:var(--navy)}.danger{background:#c84c4c}.success{background:#16845b}
+input,select,textarea{width:100%;padding:11px;border:1px solid #dce2eb;border-radius:8px;background:#fff;margin:6px 0 13px}
+textarea{min-height:85px;resize:vertical}label{font-size:13px;font-weight:600;color:#526078}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#101e34,#244b7d)}
+.login-card{background:#fff;border-radius:18px;padding:30px;width:min(430px,100%);box-shadow:0 20px 60px #0003}
+.brand{font-size:25px;font-weight:800;color:var(--navy)}.brand span{color:var(--gold)}.tagline{color:var(--muted);font-size:13px;margin:6px 0 25px}
+.small{font-size:12px;color:var(--muted)}.app{display:none;min-height:100vh}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:245px;background:var(--navy);color:#fff;padding:24px 16px;overflow:auto}
+.sidebar .brand{color:#fff;font-size:22px;padding:0 10px}.sidebar .tagline{color:#b7c4d7;padding:0 10px}
+.nav-title{font-size:11px;color:#9baac0;margin:28px 10px 10px;text-transform:uppercase;letter-spacing:1px}
+.nav button{display:block;width:100%;text-align:left;background:transparent;color:#dce5f2;margin:4px 0;padding:12px;border-radius:8px}
+.nav button.active,.nav button:hover{background:#294568;color:#fff}
+.main{margin-left:245px;padding:26px;max-width:1600px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px}
+.topbar h2{margin:0;font-size:23px}.userline{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:20px 0}
+.card,.panel{background:#fff;border-radius:13px;padding:19px;box-shadow:0 3px 15px #1b31500a}
+.metric{font-size:27px;font-weight:800;margin-top:9px;color:var(--navy)}.metric-label{font-size:13px;color:var(--muted)}
+.panel{margin:16px 0}.panel h3{margin:0 0 17px;font-size:17px}
+.section{display:none}.section.active{display:block}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:620px;font-size:13px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid #edf0f5;vertical-align:middle}
+th{color:#6d7b90;background:#f8f9fc;font-weight:700}
+.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#edf1f7;color:#526078;font-size:11px;font-weight:700}
+.pill.green{background:#e4f5ed;color:#16845b}.pill.red{background:#fdeaea;color:#bd4444}.pill.gold{background:#fff4dc;color:#946b20}
+.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:7px 10px;font-size:11px}
+.notice{padding:12px;border-radius:8px;background:#fff5df;color:#77551b;font-size:13px;margin:12px 0}
+.empty{padding:22px;text-align:center;color:var(--muted)}
+#toast{position:fixed;bottom:20px;right:20px;background:#172b47;color:#fff;padding:13px 18px;border-radius:9px;display:none;z-index:9;max-width:90%}
+.menu-toggle{display:none}
+@media(max-width:900px){.sidebar{width:210px}.main{margin-left:210px;padding:18px}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.sidebar{display:none;z-index:5;width:260px}.sidebar.open{display:block}.main{margin:0;padding:15px}.menu-toggle{display:block}.topbar{align-items:flex-start}.topbar h2{font-size:19px}.grid{gap:9px}.card{padding:14px}.metric{font-size:23px}.form-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header>
-<h2>DAKSHIV FINSERV</h2>
-<p>Grow With Us.</p>
-</header>
 
-<main>
-<section id="login" class="card">
-<h3>Secure Login</h3>
-<input id="email" type="email" placeholder="Email address">
-<input id="password" type="password" placeholder="Password">
-<button onclick="login()">Login</button>
-<p id="message"></p>
-</section>
-
-<section id="app" class="hidden">
-<div class="card">
-<strong id="welcome"></strong>
-<button class="secondary" onclick="logout()">Logout</button>
+<div id="loginScreen" class="login-wrap">
+ <div class="login-card">
+  <div class="brand">DAKSHIV <span>FINSERV</span></div>
+  <div class="tagline">Financial Associates · Grow With Us.</div>
+  <h2>Welcome Back</h2>
+  <p class="small">Sign in to your secure partner portal.</p>
+  <form id="loginForm">
+   <label>Email Address</label><input id="email" type="email" required placeholder="Enter your email">
+   <label>Password</label><input id="password" type="password" required placeholder="Enter password">
+   <button style="width:100%;margin-top:8px">Login to Portal</button>
+  </form>
+  <div style="text-align:center;margin-top:17px">
+   <button class="secondary" onclick="showRegister()">Partner Registration</button>
+  </div>
+  <div id="registerBox" style="display:none;margin-top:20px">
+   <hr><h3>Partner Registration</h3>
+   <label>Full Name</label><input id="regName" placeholder="Your full name">
+   <label>Mobile Number</label><input id="regPhone" placeholder="10 digit mobile number">
+   <label>Email</label><input id="regEmail" type="email" placeholder="Email address">
+   <label>Create Password</label><input id="regPassword" type="password" placeholder="Minimum 6 characters">
+   <button style="width:100%" onclick="registerPartner()">Submit Registration</button>
+   <p class="small">Your account will require Admin approval.</p>
+  </div>
+  <p id="loginMsg" class="small"></p>
+ </div>
 </div>
 
-<nav id="adminNav" class="hidden">
-<button onclick="showTab('home')">Dashboard</button>
-<button onclick="showTab('partners')">Partners</button>
-<button onclick="showTab('leads')">Leads</button>
-<button onclick="showTab('offers')">Offers</button>
-<button onclick="showTab('announcements')">Announcements</button>
-<button onclick="showTab('payouts')">Payouts</button>
-</nav>
+<div id="app" class="app">
+ <aside class="sidebar" id="sidebar">
+  <div class="brand">DAKSHIV <span>FINSERV</span></div>
+  <div class="tagline">Financial Associates · Grow With Us.</div>
+  <div class="nav-title">Main Menu</div>
+  <nav class="nav" id="nav"></nav>
+  <div style="margin-top:30px;padding:10px"><button class="secondary" style="width:100%" onclick="logout()">Logout</button></div>
+ </aside>
+ <main class="main">
+  <div class="topbar">
+   <div style="display:flex;gap:10px;align-items:center">
+    <button class="menu-toggle secondary" onclick="toggleMenu()">☰</button>
+    <div><h2 id="pageTitle">Dashboard</h2><div class="userline" id="welcome"></div></div>
+   </div>
+   <div class="pill gold" id="roleLabel">PORTAL</div>
+  </div>
 
-<nav id="partnerNav" class="hidden">
-<button onclick="showTab('myhome')">Dashboard</button>
-<button onclick="showTab('myleads')">My Leads</button>
-<button onclick="showTab('newlead')">Submit Lead</button>
-<button onclick="showTab('myoffers')">Bank Offers</button>
-<button onclick="showTab('myannouncements')">Announcements</button>
-<button onclick="showTab('mypayouts')">My Payouts</button>
-</nav>
+  <section id="dashboard" class="section active">
+   <div class="grid" id="metrics"></div>
+   <div class="panel"><h3>Welcome to Dakshiv Finserv</h3>
+    <p class="small">Manage your business, customer leads, lender offers and payout updates from one place.</p>
+   </div>
+   <div class="panel"><h3>Recent Leads</h3><div id="recentLeads"></div></div>
+  </section>
 
-<div id="content"></div>
-</section>
-</main>
+  <section id="partners" class="section">
+   <div class="panel"><h3>Partner Management</h3><div id="partnersTable"></div></div>
+  </section>
+
+  <section id="leads" class="section">
+   <div class="panel" id="leadFormPanel">
+    <h3>Submit New Lead</h3>
+    <div class="form-grid">
+     <div><label>Customer Name</label><input id="leadName" placeholder="Customer full name"></div>
+     <div><label>Mobile Number</label><input id="leadPhone" placeholder="Customer mobile"></div>
+     <div><label>Loan Product</label><select id="leadProduct"><option>Home Loan</option><option>Personal Loan</option><option>Business Loan</option><option>Loan Against Property</option><option>Car Loan</option><option>Other</option></select></div>
+     <div><label>Bank / NBFC</label><input id="leadBank" placeholder="Bank or lender name"></div>
+    </div>
+    <label>Lead Notes</label><textarea id="leadNote" placeholder="Loan requirement or other details"></textarea>
+    <button onclick="submitLead()">Submit Lead</button>
+   </div>
+   <div class="panel"><h3 id="leadsHeading">Lead Records</h3><div id="leadsTable"></div></div>
+  </section>
+
+  <section id="offers" class="section">
+   <div class="panel admin-only">
+    <h3>Add Bank / NBFC Offer</h3>
+    <label>Offer Title</label><input id="offerTitle" placeholder="Example: Home Loan Special Offer">
+    <div class="form-grid">
+     <div><label>Lender Name</label><input id="offerLender" placeholder="Bank / NBFC"></div>
+     <div><label>Loan Product</label><input id="offerProduct" placeholder="Home Loan / PL"></div>
+    </div>
+    <label>Offer Details</label><textarea id="offerDetails" placeholder="Rate, eligibility, documents, etc."></textarea>
+    <button onclick="addOffer()">Publish Offer</button>
+   </div>
+   <div class="panel"><h3>Available Bank Offers</h3><div id="offersList"></div></div>
+  </section>
+
+  <section id="announcements" class="section">
+   <div class="panel admin-only">
+    <h3>Publish Announcement</h3>
+    <label>Title</label><input id="annTitle" placeholder="Announcement title">
+    <label>Message</label><textarea id="annBody" placeholder="Write your announcement"></textarea>
+    <button onclick="addAnnouncement()">Publish Announcement</button>
+   </div>
+   <div class="panel"><h3>Company Announcements</h3><div id="annList"></div></div>
+  </section>
+
+  <section id="payouts" class="section">
+   <div class="panel admin-only">
+    <h3>Create Partner Payout</h3>
+    <label>Partner</label><select id="payPartner"></select>
+    <label>Lead</label><select id="payLead"></select>
+    <div class="form-grid">
+     <div><label>Gross Amount (₹)</label><input id="gross" type="number" min="0" placeholder="Gross amount"></div>
+     <div><label>Partner Share (%)</label><input id="share" type="number" min="0" max="100" placeholder="Share percentage"></div>
+    </div>
+    <button onclick="createPayout()">Create Payout</button>
+    <p class="small">Payable amount is calculated automatically from gross amount and partner share.</p>
+   </div>
+   <div class="panel"><h3 id="payoutHeading">Payout Records</h3><div id="payoutTable"></div></div>
+  </section>
+ </main>
+</div>
+<div id="toast"></div>
 
 <script>
-const SUPABASE_URL="https://eldlukslebsrncoytsrg.supabase.co";
-const SUPABASE_KEY="sb_publishable_KLKkwyi1-m_yrvvX2O4wZQ_ayuh-kaZ";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const SUPABASE_URL = "https://eldlukslebsrncoytsrg.supabase.co";
+const SUPABASE_KEY = "sb_publishable_KLKkwyi1-m_yrvvX2O4wZQ_ayuh-kaZ";
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let currentUser=null, profile=null, partnersCache=[], leadsCache=[];
 
-let currentUser=null;
-let profile=null;
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const isAdmin = () => profile?.role === "admin";
+function toast(msg){$("toast").textContent=msg;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",3500)}
+function showRegister(){$("registerBox").style.display=$("registerBox").style.display==="none"?"block":"none"}
+function toggleMenu(){$("sidebar").classList.toggle("open")}
+function statusPill(s){let c=["approved","disbursed","active"].includes(String(s).toLowerCase())?"green":["rejected"].includes(String(s).toLowerCase())?"red":"gold";return `<span class="pill ${c}">${esc(s||"Pending")}</span>`}
 
-const el=id=>document.getElementById(id);
-const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const msg=t=>{el("message").textContent=t};
-const money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
-
-async function login(){
- msg("Checking login...");
- const email=el("email").value.trim();
- const password=el("password").value;
- const {data,error}=await db.auth.signInWithPassword({email,password});
- if(error){msg(error.message);return}
- currentUser=data.user;
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();$("loginMsg").textContent="Signing in...";
+ const {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+ if(error){$("loginMsg").textContent=error.message;return}
  await startApp();
+});
+
+async function registerPartner(){
+ const name=$("regName").value.trim(),phone=$("regPhone").value.trim(),email=$("regEmail").value.trim(),password=$("regPassword").value;
+ if(!name||!phone||!email||password.length<6){toast("Please complete all fields. Password must be 6+ characters.");return}
+ const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name,phone:phone}}});
+ if(error){toast(error.message);return}
+ if(data.user){
+  const {error:pe}=await db.from("profiles").upsert({id:data.user.id,full_name:name,phone,role:"partner",approval_status:"pending"},{onConflict:"id"});
+  if(pe){toast("Account created. Profile setup needs database permission: "+pe.message);return}
+ }
+ toast("Registration submitted. Admin approval is required.");
+ $("registerBox").style.display="none";
 }
 
 async function startApp(){
- const {data,error}=await db.from("profiles")
- .select("id,full_name,phone,role,approval_status,partner_code")
- .eq("id",currentUser.id).single();
-
- if(error){msg("Profile error: "+error.message);return}
+ const {data:{user}}=await db.auth.getUser();
+ if(!user){$("loginScreen").style.display="grid";$("app").style.display="none";return}
+ currentUser=user;
+ const {data,error}=await db.from("profiles").select("*").eq("id",user.id).maybeSingle();
+ if(error||!data){toast("Profile not found. Contact Admin.");return}
  profile=data;
-
- if(profile.approval_status!=="approved"){
-   await db.auth.signOut();
-   el("app").classList.add("hidden");
-   el("login").classList.remove("hidden");
-   msg("Your account is pending approval. Contact Admin.");
-   return;
- }
-
- el("login").classList.add("hidden");
- el("app").classList.remove("hidden");
- el("welcome").textContent="Welcome "+(profile.full_name||profile.role);
- if(profile.role==="admin"){
-   el("adminNav").classList.remove("hidden");
-   el("partnerNav").classList.add("hidden");
-   showTab("home");
- }else if(profile.role==="partner"){
-   el("partnerNav").classList.remove("hidden");
-   el("adminNav").classList.add("hidden");
-   showTab("myhome");
- }else{
-   msg("Account role is not recognized.");
- }
+ if(profile.approval_status!=="approved"){toast("Your account is awaiting Admin approval.");await db.auth.signOut();return}
+ $("loginScreen").style.display="none";$("app").style.display="block";
+ $("welcome").textContent=`Welcome, ${profile.full_name||user.email}`;
+ $("roleLabel").textContent=isAdmin()?"ADMIN PANEL":"PARTNER PANEL";
+ buildNav();await loadDashboard();showPage("dashboard");
 }
 
-async function logout(){
- await db.auth.signOut();
- location.reload();
+function buildNav(){
+ const items=isAdmin()?[
+ ["dashboard","▦","Dashboard"],["partners","♙","Partners"],["leads","▤","All Leads"],["offers","◇","Bank Offers"],["announcements","▣","Announcements"],["payouts","₹","Payouts"]
+ ]:[
+ ["dashboard","▦","Dashboard"],["leads","＋","My Leads"],["offers","◇","Bank Offers"],["announcements","▣","Announcements"],["payouts","₹","My Payouts"]
+ ];
+ $("nav").innerHTML=items.map(x=>`<button id="nav_${x[0]}" onclick="showPage('${x[0]}')">${x[1]} &nbsp; ${x[2]}</button>`).join("");
+ document.querySelectorAll(".admin-only").forEach(el=>el.style.display=isAdmin()?"block":"none");
+ $("leadFormPanel").style.display=isAdmin()?"none":"block";
+ $("leadsHeading").textContent=isAdmin()?"All Leads":"My Leads";
+ $("payoutHeading").textContent=isAdmin()?"All Partner Payouts":"My Approved Payouts";
+}
+function showPage(id){
+ document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));
+ $(id).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));
+ $("nav_"+id)?.classList.add("active");
+ const names={dashboard:"Dashboard",partners:"Partner Management",leads:"Lead Management",offers:"Bank Offers",announcements:"Announcements",payouts:"Payout Management"};
+ $("pageTitle").textContent=names[id]||id;$("sidebar").classList.remove("open");
+ if(id==="partners")loadPartners();
+ if(id==="leads")loadLeads();
+ if(id==="offers")loadOffers();
+ if(id==="announcements")loadAnnouncements();
+ if(id==="payouts")loadPayouts();
 }
 
-function showTab(tab){
- const c=el("content");
- c.innerHTML='<div class="card"><p>Loading...</p></div>';
- const actions={
- home:adminHome,partners:partners,leads:leads,offers:offers,
- announcements:announcements,payouts:payouts,
- myhome:partnerHome,myleads:myLeads,newlead:newLead,
- myoffers:myOffers,myannouncements:myAnnouncements,mypayouts:myPayouts
- };
- if(actions[tab]) actions[tab]();
-}
-
-function table(headers,rows){
- return '<div class="tablewrap"><table><thead><tr>'+
- headers.map(x=>'<th>'+x+'</th>').join('')+
- '</tr></thead><tbody>'+
- (rows.length?rows.join(""):'<tr><td colspan="'+headers.length+'">No records found</td></tr>')+
- '</tbody></table></div>';
-}
-
-async function adminHome(){
- const [p,l,o,a,y]=await Promise.all([
- db.from("profiles").select("id",{count:"exact",head:true}).eq("role","partner"),
- db.from("leads").select("id",{count:"exact",head:true}),
- db.from("offers").select("id",{count:"exact",head:true}).eq("active",true),
- db.from("profiles").select("id",{count:"exact",head:true}).eq("role","partner").eq("approval_status","pending"),
- db.from("payouts").select("payable_amount").eq("approved",true)
+async function loadDashboard(){
+ const [p,l,o,y]=await Promise.all([
+  db.from("profiles").select("id",{count:"exact",head:true}).eq("role","partner"),
+  db.from("leads").select("id",{count:"exact",head:true}),
+  db.from("offers").select("id",{count:"exact",head:true}).eq("active",true),
+  db.from("payouts").select("payable_amount").eq("approved",true)
  ]);
- const total=(y.data||[]).reduce((s,r)=>s+Number(r.payable_amount||0),0);
- el("content").innerHTML='<div class="card"><h3>Admin Dashboard</h3><div class="grid">'+
- stat("Partners",p.count)+stat("Total Leads",l.count)+
- stat("Active Offers",o.count)+stat("Pending Partners",a.count)+
- stat("Approved Payouts",money(total))+
- '</div></div><div class="card"><p>Manage your partners, customer leads, bank offers and payouts from the menu above.</p></div>';
+ const leadQuery=isAdmin()?db.from("leads").select("*").order("created_at",{ascending:false}).limit(5):db.from("leads").select("*").eq("partner_id",currentUser.id).order("created_at",{ascending:false}).limit(5);
+ const {data:recent}=await leadQuery;
+ const amount=(y.data||[]).reduce((a,b)=>a+Number(b.payable_amount||0),0);
+ $("metrics").innerHTML=isAdmin()?[
+  ["Total Partners",p.count??0],["Total Leads",l.count??0],["Active Offers",o.count??0],["Approved Payouts","₹"+amount.toLocaleString("en-IN")]
+ ].map(x=>metric(x[0],x[1])).join(""):[
+  ["My Leads",l.count??0],["Active Offers",o.count??0],["My Payouts","₹"+amount.toLocaleString("en-IN")],["Account","Approved"]
+ ].map(x=>metric(x[0],x[1])).join("");
+ $("recentLeads").innerHTML=leadTable(recent||[],false);
 }
-function stat(label,value){
- return '<div class="stat">'+esc(label)+'<strong>'+esc(value??0)+'</strong></div>';
+function metric(label,value){return `<div class="card"><div class="metric-label">${label}</div><div class="metric">${esc(value)}</div></div>`}
+
+async function loadPartners(){
+ const {data,error}=await db.from("profiles").select("*").eq("role","partner").order("created_at",{ascending:false});
+ if(error){$("partnersTable").textContent=error.message;return}
+ partnersCache=data||[];
+ $("partnersTable").innerHTML=`<div class="table-wrap"><table><thead><tr><th>Partner</th><th>Phone</th><th>Partner ID</th><th>Status</th><th>Action</th></tr></thead><tbody>${
+ partnersCache.map(p=>`<tr><td>${esc(p.full_name)}</td><td>${esc(p.phone)}</td><td>${esc(p.partner_code||"Not assigned")}</td><td>${statusPill(p.approval_status)}</td><td><div class="actions">${p.approval_status!=="approved"?`<button class="success" onclick="approvePartner('${p.id}','approved')">Approve</button>`:""}<button class="danger" onclick="approvePartner('${p.id}','rejected')">Reject</button></div></td></tr>`).join("")||emptyRow(5)}</tbody></table></div>`;
+}
+async function approvePartner(id,status){
+ const {error}=await db.from("profiles").update({approval_status:status}).eq("id",id);
+ if(error){toast(error.message);return}toast("Partner status updated");loadPartners();
 }
 
-async function partners(){
- const {data,error}=await db.from("profiles")
- .select("id,full_name,phone,role,approval_status,partner_code,created_at")
- .eq("role","partner").order("created_at",{ascending:false});
- if(error){el("content").innerHTML=error.message;return}
- const rows=(data||[]).map(p=>'<tr><td>'+esc(p.full_name)+'</td><td>'+esc(p.phone)+'</td><td>'+esc(p.partner_code)+'</td><td>'+esc(p.approval_status)+'</td><td>'+
- (p.approval_status!=="approved"?'<button onclick="approvePartner(\''+p.id+'\')">Approve</button>':'<button class="danger" onclick="rejectPartner(\''+p.id+'\')">Reject</button>')+
- '</td></tr>');
- el("content").innerHTML='<div class="card"><h3>Partner Management</h3>'+
- table(["Name","Phone","Partner Code","Status","Action"],rows)+'</div>';
+async function loadLeads(){
+ let q=db.from("leads").select("*").order("created_at",{ascending:false});
+ if(!isAdmin())q=q.eq("partner_id",currentUser.id);
+ const {data,error}=await q;
+ if(error){$("leadsTable").textContent=error.message;return}
+ leadsCache=data||[];$("leadsTable").innerHTML=leadTable(leadsCache,isAdmin());
+ if(isAdmin())$("payLead").innerHTML=leadsCache.map(l=>`<option value="${l.id}">${esc(l.customer_name)} · ${esc(l.phone)}</option>`).join("");
 }
-
-async function approvePartner(id){
- const {error}=await db.from("profiles").update({approval_status:"approved"}).eq("id",id);
- if(error){alert(error.message);return} partners();
+function leadTable(rows,admin){
+ return `<div class="table-wrap"><table><thead><tr><th>Customer</th><th>Phone</th><th>Product</th><th>Lender</th><th>Status</th>${admin?"<th>Update</th>":""}<th>Date</th></tr></thead><tbody>${
+ rows.map(l=>`<tr><td>${esc(l.customer_name)}</td><td>${esc(l.phone)}</td><td>${esc(l.product_type)}</td><td>${esc(l.bank_name)}</td><td>${statusPill(l.status)}</td>${admin?`<td><select onchange="updateLead('${l.id}',this.value)">${["New Lead","Login","Under Process","Approved","Disbursed","Rejected"].map(s=>`<option ${s===l.status?"selected":""}>${s}</option>`).join("")}</select></td>`:""}<td>${new Date(l.created_at).toLocaleDateString("en-IN")}</td></tr>`).join("")||emptyRow(admin?7:6)}</tbody></table></div>`;
 }
-async function rejectPartner(id){
- if(!confirm("Reject this partner?"))return;
- const {error}=await db.from("profiles").update({approval_status:"rejected"}).eq("id",id);
- if(error){alert(error.message);return} partners();
+function emptyRow(n){return `<tr><td colspan="${n}" class="empty">No records found.</td></tr>`}
+async function submitLead(){
+ const customer_name=$("leadName").value.trim(),phone=$("leadPhone").value.trim();
+ if(!customer_name||!phone){toast("Customer name and phone are required.");return}
+ const {error}=await db.from("leads").insert({partner_id:currentUser.id,customer_name,phone,product_type:$("leadProduct").value,bank_name:$("leadBank").value.trim(),note:$("leadNote").value.trim(),status:"New Lead"});
+ if(error){toast(error.message);return}
+ ["leadName","leadPhone","leadBank","leadNote"].forEach(id=>$(id).value="");
+ toast("Lead submitted successfully");loadLeads();loadDashboard();
 }
-
-async function leads(){
- const {data,error}=await db.from("leads").select("*").order("created_at",{ascending:false});
- if(error){el("content").innerHTML=error.message;return}
- const rows=(data||[]).map(x=>'<tr><td>'+esc(x.customer_name)+'</td><td>'+esc(x.phone)+'</td><td>'+esc(x.product_type)+'</td><td>'+esc(x.bank_name)+'</td><td>'+esc(x.status)+'</td><td><select id="s'+x.id+'">'+
- ["New Lead","Login","Under Process","Approved","Disbursed","Rejected"].map(s=>'<option '+(s===x.status?'selected':'')+'>'+s+'</option>').join("")+
- '</select><button onclick="updateLead(\''+x.id+'\')">Save</button></td></tr>');
- el("content").innerHTML='<div class="card"><h3>All Leads</h3>'+table(["Customer","Phone","Product","Bank","Status","Update"],rows)+'</div>';
-}
-async function updateLead(id){
- const status=el("s"+id).value;
+async function updateLead(id,status){
  const {error}=await db.from("leads").update({status}).eq("id",id);
- if(error){alert(error.message);return} alert("Lead updated");leads();
+ if(error){toast(error.message);return}toast("Lead status updated");
 }
 
-async function offers(){
+async function loadOffers(){
  const {data,error}=await db.from("offers").select("*").order("created_at",{ascending:false});
- if(error){el("content").innerHTML=error.message;return}
- const rows=(data||[]).map(x=>'<tr><td>'+esc(x.title)+'</td><td>'+esc(x.lender)+'</td><td>'+esc(x.product_type)+'</td><td>'+esc(x.active)+'</td><td><button onclick="toggleOffer(\''+x.id+'\','+(!x.active)+')">Change Status</button></td></tr>');
- el("content").innerHTML='<div class="card"><h3>Add Bank / NBFC Offer</h3>'+
- '<input id="ot" placeholder="Offer title"><input id="ol" placeholder="Bank / NBFC name"><input id="op" placeholder="Product type"><textarea id="od" placeholder="Offer details"></textarea><button onclick="addOffer()">Publish Offer</button></div>'+
- '<div class="card"><h3>Offers</h3>'+table(["Title","Lender","Product","Active","Action"],rows)+'</div>';
+ if(error){$("offersList").textContent=error.message;return}
+ $("offersList").innerHTML=(data||[]).filter(o=>isAdmin()||o.active).map(o=>`<div class="panel"><h3>${esc(o.title)}</h3><div class="pill">${esc(o.lender)}</div> <div class="pill">${esc(o.product_type)}</div><p>${esc(o.details)}</p>${isAdmin()?`<div class="actions">${statusPill(o.active?"Active":"Inactive")}<button class="secondary" onclick="toggleOffer('${o.id}',${!o.active})"> ${o.active?"Deactivate":"Activate"}</button></div>`:""}</div>`).join("")||'<div class="empty">No offers available.</div>';
 }
 async function addOffer(){
- const v={title:el("ot").value.trim(),lender:el("ol").value.trim(),product_type:el("op").value.trim(),details:el("od").value.trim(),active:true};
- if(!v.title||!v.lender){alert("Enter title and lender");return}
- const {error}=await db.from("offers").insert(v);
- if(error){alert(error.message);return} offers();
+ const title=$("offerTitle").value.trim(),lender=$("offerLender").value.trim(),product_type=$("offerProduct").value.trim(),details=$("offerDetails").value.trim();
+ if(!title||!lender){toast("Enter offer title and lender.");return}
+ const {error}=await db.from("offers").insert({title,lender,product_type,details,active:true});
+ if(error){toast(error.message);return}
+ ["offerTitle","offerLender","offerProduct","offerDetails"].forEach(id=>$(id).value="");
+ toast("Offer published");loadOffers();
 }
 async function toggleOffer(id,active){
  const {error}=await db.from("offers").update({active}).eq("id",id);
- if(error){alert(error.message);return} offers();
+ if(error){toast(error.message);return}loadOffers();
 }
 
-async function announcements(){
- const {data,error}=await db.from("announcement").select("*").order("created_at",{ascending:false});
- if(error){el("content").innerHTML=error.message;return}
- const rows=(data||[]).map(x=>'<tr><td>'+esc(x.title)+'</td><td>'+esc(x.body)+'</td><td>'+esc(x.published)+'</td><td><button onclick="toggleAnnouncement(\''+x.id+'\','+(!x.published)+')">Change</button></td></tr>');
- el("content").innerHTML='<div class="card"><h3>Publish Announcement</h3><input id="at" placeholder="Title"><textarea id="ab" placeholder="Announcement message"></textarea><button onclick="addAnnouncement()">Publish</button></div><div class="card"><h3>All Announcements</h3>'+table(["Title","Message","Published","Action"],rows)+'</div>';
+async function loadAnnouncements(){
+ const {data,error}=await db.from("announcements").select("*").order("created_at",{ascending:false});
+ if(error){$("annList").textContent=error.message;return}
+ $("annList").innerHTML=(data||[]).filter(a=>isAdmin()||a.published).map(a=>`<div class="panel"><h3>${esc(a.title)}</h3><p>${esc(a.body)}</p><div class="actions">${statusPill(a.published?"Published":"Hidden")}${isAdmin()?`<button class="secondary" onclick="toggleAnnouncement('${a.id}',${!a.published})">${a.published?"Hide":"Publish"}</button>`:""}</div><p class="small">${new Date(a.created_at).toLocaleString("en-IN")}</p></div>`).join("")||'<div class="empty">No announcements yet.</div>';
 }
 async function addAnnouncement(){
- const title=el("at").value.trim(),body=el("ab").value.trim();
- if(!title||!body){alert("Enter title and message");return}
- const {error}=await db.from("announcement").insert({title,body,published:true});
- if(error){alert(error.message);return} announcements();
+ const title=$("annTitle").value.trim(),body=$("annBody").value.trim();
+ if(!title||!body){toast("Enter title and message.");return}
+ const {error}=await db.from("announcements").insert({title,body,published:true});
+ if(error){toast(error.message);return}
+ $("annTitle").value="";$("annBody").value="";toast("Announcement published");loadAnnouncements();
 }
 async function toggleAnnouncement(id,published){
- const {error}=await db.from("announcement").update({published}).eq("id",id);
- if(error){alert(error.message);return} announcements();
+ const {error}=await db.from("announcements").update({published}).eq("id",id);
+ if(error){toast(error.message);return}loadAnnouncements();
 }
 
-async function payouts(){
- const {data,error}=await db.from("payouts").select("*").order("created_at",{ascending:false});
- if(error){el("content").innerHTML=error.message;return}
- const {data:ps}=await db.from("profiles").select("id,full_name").eq("role","partner");
- const names={};(ps||[]).forEach(p=>names[p.id]=p.full_name);
- const rows=(data||[]).map(x=>'<tr><td>'+esc(names[x.partner_id]||x.partner_id)+'</td><td>'+money(x.gross_amount)+'</td><td>'+esc(x.share_percent)+'%</td><td>'+money(x.payable_amount)+'</td><td>'+esc(x.approved)+'</td><td><button onclick="approvePayout(\''+x.id+'\')">Approve</button></td></tr>');
- el("content").innerHTML='<div class="card"><h3>Create Partner Payout</h3><select id="pp"><option value="">Select Partner</option>'+
- (ps||[]).map(p=>'<option value="'+p.id+'">'+esc(p.full_name||p.id)+'</option>').join("")+
- '</select><input id="pl" placeholder="Lead ID (UUID)"><input id="pg" type="number" placeholder="Gross amount"><input id="sp" type="number" placeholder="Partner share %"><button onclick="addPayout()">Create Payout</button><small>Payable amount is calculated automatically.</small></div>'+
- '<div class="card"><h3>Payout Records</h3>'+table(["Partner","Gross","Share","Payable","Approved","Action"],rows)+'</div>';
+async function loadPayouts(){
+ if(isAdmin()){
+  await loadPartners();
+  $("payPartner").innerHTML=partnersCache.filter(p=>p.approval_status==="approved").map(p=>`<option value="${p.id}">${esc(p.full_name)} (${esc(p.partner_code||"No ID")})</option>`).join("");
+  await loadLeads();
+ }
+ let q=db.from("payouts").select("*").order("created_at",{ascending:false});
+ if(!isAdmin())q=q.eq("partner_id",currentUser.id).eq("approved",true).select("id,partner_id,lead_id,share_percent,payable_amount,approved,created_at");
+ const {data,error}=await q;
+ if(error){$("payoutTable").textContent=error.message;return}
+ $("payoutTable").innerHTML=`<div class="table-wrap"><table><thead><tr>${isAdmin()?"<th>Partner ID</th><th>Gross Amount</th>":""}<th>Share</th><th>Payable Amount</th><th>Status</th><th>Date</th></tr></thead><tbody>${
+ (data||[]).map(p=>`<tr>${isAdmin()?`<td>${esc(partnersCache.find(x=>x.id===p.partner_id)?.partner_code||p.partner_id)}</td><td>₹${Number(p.gross_amount).toLocaleString("en-IN")}</td>`:""}<td>${esc(p.share_percent)}%</td><td><b>₹${Number(p.payable_amount).toLocaleString("en-IN")}</b></td><td>${isAdmin()?`${statusPill(p.approved?"Approved":"Pending")} ${p.approved?"":`<button class="success" onclick="approvePayout('${p.id}')">Approve</button>`}`:statusPill("Approved")}</td><td>${new Date(p.created_at).toLocaleDateString("en-IN")}</td></tr>`).join("")||emptyRow(isAdmin()?5:4)}</tbody></table></div>`;
 }
-async function addPayout(){
- const partner_id=el("pp").value,lead_id=el("pl").value.trim();
- const gross_amount=Number(el("pg").value),share_percent=Number(el("sp").value);
- if(!partner_id||!lead_id||gross_amount<=0||share_percent<0||share_percent>100){alert("Check partner, lead ID, gross amount and share percentage");return}
+async function createPayout(){
+ const partner_id=$("payPartner").value,lead_id=$("payLead").value,gross_amount=Number($("gross").value),share_percent=Number($("share").value);
+ if(!partner_id||!lead_id||gross_amount<=0||share_percent<0||share_percent>100){toast("Select partner and lead, and enter valid amounts.");return}
  const payable_amount=Number((gross_amount*share_percent/100).toFixed(2));
  const {error}=await db.from("payouts").insert({partner_id,lead_id,gross_amount,share_percent,payable_amount,approved:false});
- if(error){alert(error.message);return} payouts();
+ if(error){toast(error.message);return}
+ $("gross").value="";$("share").value="";toast("Payout created. Approve it after verification.");loadPayouts();
 }
 async function approvePayout(id){
  const {error}=await db.from("payouts").update({approved:true}).eq("id",id);
- if(error){alert(error.message);return} payouts();
+ if(error){toast(error.message);return}toast("Payout approved");loadPayouts();
 }
-
-async function partnerHome(){
- const [l,p]=await Promise.all([
- db.from("leads").select("id",{count:"exact",head:true}).eq("partner_id",currentUser.id),
- db.from("payouts").select("payable_amount").eq("partner_id",currentUser.id).eq("approved",true)
- ]);
- const total=(p.data||[]).reduce((s,r)=>s+Number(r.payable_amount||0),0);
- el("content").innerHTML='<div class="card"><h3>Partner Dashboard</h3><div class="grid">'+stat("My Leads",l.count)+stat("Approved Payout",money(total))+'</div><p>Welcome, '+esc(profile.full_name||"Partner")+'</p><p>Partner Code: '+esc(profile.partner_code||"Not assigned")+'</p></div>';
-}
-async function myLeads(){
- const {data,error}=await db.from("leads").select("*").order("created_at",{ascending:false});
- if(error){el("content").innerHTML=error.message;return}
- const rows=(data||[]).map(x=>'<tr><td>'+esc(x.customer_name)+'</td><td>'+esc(x.phone)+'</td><td>'+esc(x.product_type)+'</td><td>'+esc(x.bank_name)+'</td><td>'+esc(x.status)+'</td></tr>');
- el("content").innerHTML='<div class="card"><h3>My Leads</h3>'+table(["Customer","Phone","Product","Bank","Status"],rows)+'</div>';
-}
-function newLead(){
- el("content").innerHTML='<div class="card"><h3>Submit New Lead</h3><input id="cn" placeholder="Customer name"><input id="cp" placeholder="Customer phone"><input id="ct" placeholder="Product type (Home Loan, Personal Loan...)"><input id="cb" placeholder="Bank / NBFC name"><textarea id="note" placeholder="Notes"></textarea><button onclick="submitLead()">Submit Lead</button></div>';
-}
-async function submitLead(){
- const v={partner_id:currentUser.id,customer_name:el("cn").value.trim(),phone:el("cp").value.trim(),product_type:el("ct").value.trim(),bank_name:el("cb").value.trim(),status:"New Lead",note:el("note").value.trim()};
- if(!v.customer_name||!v.phone){alert("Enter customer name and phone");return}
- const {error}=await db.from("leads").insert(v);
- if(error){alert(error.message);return} alert("Lead submitted");showTab("myleads");
-}
-async function myOffers(){
- const {data,error}=await db.from("offers").select("title,lender,product_type,details").eq("active",true);
- if(error){el("content").innerHTML=error.message;return}
- el("content").innerHTML='<div class="card"><h3>Active Bank Offers</h3>'+(data||[]).map(x=>'<div class="stat"><strong>'+esc(x.title)+'</strong>'+esc(x.lender)+' • '+esc(x.product_type)+'<p>'+esc(x.details)+'</p></div>').join("")+'</div>';
-}
-async function myAnnouncements(){
- const {data,error}=await db.from("announcement").select("title,body,created_at").eq("published",true).order("created_at",{ascending:false});
- if(error){el("content").innerHTML=error.message;return}
- el("content").innerHTML='<div class="card"><h3>Company Announcements</h3>'+(data||[]).map(x=>'<div class="stat"><strong>'+esc(x.title)+'</strong><p>'+esc(x.body)+'</p></div>').join("")+'</div>';
-}
-async function myPayouts(){
- const {data,error}=await db.from("payouts").select("gross_amount,share_percent,payable_amount,approved,created_at").eq("partner_id",currentUser.id).eq("approved",true).order("created_at",{ascending:false});
- if(error){el("content").innerHTML=error.message;return}
- const rows=(data||[]).map(x=>'<tr><td>'+money(x.gross_amount)+'</td><td>'+esc(x.share_percent)+'%</td><td>'+money(x.payable_amount)+'</td><td>Approved</td></tr>');
- el("content").innerHTML='<div class="card"><h3>My Approved Payouts</h3>'+table(["Gross Amount","Share","Payable","Status"],rows)+'</div>';
-}
-
-db.auth.getSession().then(({data})=>{
- if(data.session){currentUser=data.session.user;startApp()}
-});
+async function logout(){await db.auth.signOut();currentUser=null;profile=null;$("app").style.display="none";$("loginScreen").style.display="grid"}
+db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_IN"&&session&&!profile)setTimeout(startApp,100)});
+startApp();
 </script>
 </body>
 </html>
