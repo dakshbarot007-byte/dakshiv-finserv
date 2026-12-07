@@ -7,31 +7,166 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root{--navy:#142943;--navy2:#203e60;--gold:#c49a52;--ink:#1b2b40;--muted:#7d8da2;--line:#e5ebf2;--green:#16866a;--red:#c44e55;--blue:#3479bd}
-*{box-sizing:border-box}body{margin:0;font-family:'DM Sans',sans-serif;color:var(--ink);background:#f3f6fa}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.hidden{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;font-family:'DM Sans',sans-serif;color:var(--ink);background:#f3f6fa}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0}
+.hidden{display:none!important}
 #authScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(135deg,#f7f9fc,#eaf0f6)}
-.auth-card{width:100%;max-width:560px;background:#fff;padding:30px;border:1px solid #e5ebf2;border-radius:24px;box-shadow:0 25px 80px #1c36501a}.logo{font:800 23px Manrope;letter-spacing:1px;color:var(--navy)}.logo span{color:var(--gold)}.tagline{font-size:11px;letter-spacing:3px;color:#8795a8;margin-top:4px}.auth-title{font:800 25px Manrope;margin:25px 0 6px}.muted{color:var(--muted);font-size:13px}
-.field{margin:12px 0}.field label{display:block;font-size:12px;font-weight:700;color:#52647a;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;padding:12px 13px;border:1px solid #dfe6ef;border-radius:11px;background:#fbfcfe;outline:none;color:var(--ink)}.field input:focus,.field select:focus,.field textarea:focus{border-color:#7ba8d1;box-shadow:0 0 0 3px #4a91cb17}
-.primary,.gold-btn,.secondary,.danger,.small-btn,.small-gold{padding:11px 15px;border-radius:10px;font-weight:700}.primary{background:linear-gradient(110deg,#173858,#2c6584);color:#fff}.gold-btn{background:linear-gradient(110deg,#b8893e,#dfbd7b);color:#172b43}.secondary,.small-btn{background:#edf3f8;color:#29425e}.danger{background:#fff0f0;color:#b3424b}.small-gold{background:#fff0d1;color:#805e24}.full{width:100%}.auth-switch{text-align:center;margin-top:16px;font-size:13px;color:#68798e}.auth-switch a{color:#246b9b;font-weight:700;cursor:pointer}
-#app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:250px;padding:23px 16px;z-index:10;display:flex;flex-direction:column}.admin-theme .sidebar{background:linear-gradient(180deg,#101e32,#1b3859)}.partner-theme .sidebar{background:linear-gradient(180deg,#fff,#edf4fb);border-right:1px solid #e1eaf3}.brand-block{padding:5px 12px 25px}.admin-theme .logo{color:#fff}.admin-theme .tagline{color:#aab8c9}.nav-label{font-size:10px;letter-spacing:2px;font-weight:800;margin:15px 12px 8px;color:#8d9db0}.nav-btn{display:flex;align-items:center;gap:12px;width:100%;padding:11px 13px;margin:3px 0;border-radius:11px;text-align:left;background:transparent;font-weight:600;font-size:13px}.admin-theme .nav-btn{color:#bdc9d8}.admin-theme .nav-btn.active,.admin-theme .nav-btn:hover{background:#ffffff16;color:#f2d69b}.partner-theme .nav-btn{color:#536984}.partner-theme .nav-btn.active,.partner-theme .nav-btn:hover{background:linear-gradient(100deg,#dcecff,#e8f6f4);color:#174d80}.nav-icon{width:22px;text-align:center}.sidebar-bottom{margin-top:auto;padding:13px 11px;border-top:1px solid #ffffff20}.user-mini{font-size:12px;font-weight:700;color:inherit;overflow-wrap:anywhere}.user-mini small{display:block;font-weight:400;opacity:.7;margin-top:4px}.logout{margin-top:13px;width:100%;padding:10px;border-radius:10px;background:#ffffff16;color:inherit;font-weight:700}
-.main{margin-left:250px;padding:25px 30px 50px;min-height:100vh}.admin-theme{background:radial-gradient(ellipse at 90% 0%,#dbe3ee 0,transparent 32%),#eef2f7}.partner-theme{background:radial-gradient(ellipse at 8% 0%,#e0edfc,transparent 33%),#f4f7fb}.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:22px}.page-title{font:800 22px Manrope;color:#172e49}.page-subtitle{font-size:12px;color:var(--muted);margin-top:4px}.role-chip{font-size:10px;font-weight:800;letter-spacing:1px;padding:8px 11px;border-radius:20px;background:#fff0d4;color:#866127}.partner-theme .role-chip{background:#e1f2ed;color:#16745e}.menu-toggle{display:none;background:#e8eef5;border-radius:9px;padding:9px}
-.hero{padding:23px 25px;border-radius:19px;color:white;display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:20px}.admin-theme .hero{background:linear-gradient(115deg,#111f35,#294b70 68%,#8b6a36)}.partner-theme .hero{background:linear-gradient(115deg,#123c68,#247b91)}.hero h2{font:800 21px Manrope;margin:0 0 7px}.hero p{font-size:13px;color:#e0eaf4;margin:0}.hero-mark{font:800 42px Manrope;color:#ffffff25}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}.metric{background:#fff;border:1px solid #e4eaf1;border-radius:16px;padding:17px;box-shadow:0 9px 25px #18324d0a;min-width:0}.admin-theme .metric{border-top:3px solid var(--gold)}.metric-label{font-size:11px;color:#8190a2;font-weight:700}.metric-value{font:800 23px Manrope;color:#1b3552;margin:9px 0 4px;overflow-wrap:anywhere}.metric-note{font-size:10px;color:#91a0b1}.metric-icon{float:right;background:#edf4fa;color:#2b668e;padding:8px;border-radius:10px}.panel{background:#fff;border:1px solid #e3eaf2;border-radius:16px;padding:18px;margin-bottom:17px;box-shadow:0 10px 28px #29496709;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.panel h3{font:800 15px Manrope;margin:0;color:#203a57}.panel-desc{font-size:11px;color:var(--muted);margin-top:5px}.table-wrap{width:100%;overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:590px;font-size:12px}th{text-align:left;background:#f3f6fa;color:#63758a;padding:11px 9px;font-size:10px;letter-spacing:.4px}td{padding:12px 9px;border-bottom:1px solid #edf1f5;color:#40546b;vertical-align:top}tr:last-child td{border-bottom:0}.status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:800;background:#edf2f7;color:#52677d}.status.approved,.status.disbursed,.status.verified,.status.received,.status.accepted{background:#e1f5ec;color:#167354}.status.rejected,.status.declined{background:#ffeded;color:#b3424b}.status.pending,.status.under-process,.status.login{background:#fff3dd;color:#9a6b20}.status.new-lead{background:#e6f1ff;color:#2867a0}.cards-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.info-card{border:1px solid #e4eaf1;border-radius:13px;padding:15px;background:linear-gradient(145deg,#fff,#f8fbff)}.info-card h4{margin:0 0 7px;font-size:14px;color:#233c58}.info-card p{margin:5px 0;color:#72839a;font-size:12px;line-height:1.5}.clickable{cursor:pointer;transition:.2s}.clickable:hover{transform:translateY(-2px);box-shadow:0 12px 25px #203d5a14}.payout-box{background:linear-gradient(125deg,#fff8e9,#fff);border:1px solid #efdbad;border-radius:14px;padding:16px}.payout-amount{font:800 24px Manrope;color:#815f27;margin-top:8px}.empty{text-align:center;padding:30px 14px;color:#8997a8;font-size:13px}.actions{display:flex;gap:6px;flex-wrap:wrap}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:100;background:#142943;color:white;padding:12px 17px;border-radius:11px;box-shadow:0 10px 35px #0003;font-size:13px;max-width:90%;text-align:center}.mobile-overlay{display:none}.checkline{display:flex;gap:9px;align-items:flex-start;font-size:12px;color:#52647a;margin:12px 0}.checkline input{margin-top:2px}.hint{font-size:11px;color:#8190a2;margin-top:5px}
-@media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:720px){.sidebar{transform:translateX(-105%);transition:.25s;width:270px}.sidebar.open{transform:translateX(0)}.mobile-overlay.show{display:block;position:fixed;inset:0;background:#0b1b2d77;z-index:9}.main{margin-left:0;padding:17px 13px 38px}.menu-toggle{display:block}.page-title{font-size:18px}.hero{padding:18px}.hero h2{font-size:18px}.grid{gap:9px}.metric{padding:13px}.metric-value{font-size:20px}.panel{padding:14px}.cards-list{grid-template-columns:1fr}.auth-card{padding:22px}}
+.auth-card{width:100%;max-width:620px;background:#fff;padding:30px;border:1px solid #e5ebf2;border-radius:24px;box-shadow:0 25px 80px #1c36501a}
+.logo{font:800 23px Manrope;letter-spacing:1px;color:var(--navy)}
+.logo span{color:var(--gold)}
+.tagline{font-size:11px;letter-spacing:3px;color:#8795a8;margin-top:4px}
+.auth-title{font:800 25px Manrope;margin:25px 0 6px}
+.muted{color:var(--muted);font-size:13px}
+.field{margin:12px 0}
+.field label{display:block;font-size:12px;font-weight:700;color:#52647a;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;padding:12px 13px;border:1px solid #dfe6ef;border-radius:11px;background:#fbfcfe;outline:none;color:var(--ink)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#7ba8d1;box-shadow:0 0 0 3px #4a91cb17}
+.primary,.gold-btn,.secondary,.danger,.small-btn,.small-gold{padding:11px 15px;border-radius:10px;font-weight:700}
+.primary{background:linear-gradient(110deg,#173858,#2c6584);color:#fff}
+.gold-btn{background:linear-gradient(110deg,#b8893e,#dfbd7b);color:#172b43}
+.secondary,.small-btn{background:#edf3f8;color:#29425e}
+.danger{background:#fff0f0;color:#b3424b}
+.small-gold{background:#fff0d1;color:#805e24}
+.full{width:100%}
+.auth-switch{text-align:center;margin-top:16px;font-size:13px;color:#68798e}
+.auth-switch a{color:#246b9b;font-weight:700;cursor:pointer}
+#app{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:250px;padding:23px 16px;z-index:10;display:flex;flex-direction:column}
+.admin-theme .sidebar{background:linear-gradient(180deg,#101e32,#1b3859)}
+.partner-theme .sidebar{background:linear-gradient(180deg,#fff,#edf4fb);border-right:1px solid #e1eaf3}
+.brand-block{padding:5px 12px 25px}
+.admin-theme .logo{color:#fff}
+.admin-theme .tagline{color:#aab8c9}
+.nav-label{font-size:10px;letter-spacing:2px;font-weight:800;margin:15px 12px 8px;color:#8d9db0}
+.nav-btn{display:flex;align-items:center;gap:12px;width:100%;padding:11px 13px;margin:3px 0;border-radius:11px;text-align:left;background:transparent;font-weight:600;font-size:13px}
+.admin-theme .nav-btn{color:#bdc9d8}
+.admin-theme .nav-btn.active,.admin-theme .nav-btn:hover{background:#ffffff16;color:#f2d69b}
+.partner-theme .nav-btn{color:#536984}
+.partner-theme .nav-btn.active,.partner-theme .nav-btn:hover{background:linear-gradient(100deg,#dcecff,#e8f6f4);color:#174d80}
+.nav-icon{width:22px;text-align:center}
+.sidebar-bottom{margin-top:auto;padding:13px 11px;border-top:1px solid #ffffff20}
+.user-mini{font-size:12px;font-weight:700;color:inherit;overflow-wrap:anywhere}
+.user-mini small{display:block;font-weight:400;opacity:.7;margin-top:4px}
+.logout{margin-top:13px;width:100%;padding:10px;border-radius:10px;background:#ffffff16;color:inherit;font-weight:700}
+.main{margin-left:250px;padding:25px 30px 50px;min-height:100vh}
+.admin-theme{background:radial-gradient(ellipse at 90% 0%,#dbe3ee 0,transparent 32%),#eef2f7}
+.partner-theme{background:radial-gradient(ellipse at 8% 0%,#e0edfc,transparent 33%),#f4f7fb}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:22px}
+.page-title{font:800 22px Manrope;color:#172e49}
+.page-subtitle{font-size:12px;color:var(--muted);margin-top:4px}
+.role-chip{font-size:10px;font-weight:800;letter-spacing:1px;padding:8px 11px;border-radius:20px;background:#fff0d4;color:#866127}
+.partner-theme .role-chip{background:#e1f2ed;color:#16745e}
+.menu-toggle{display:none;background:#e8eef5;border-radius:9px;padding:9px}
+.hero{padding:23px 25px;border-radius:19px;color:white;display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:20px}
+.admin-theme .hero{background:linear-gradient(115deg,#111f35,#294b70 68%,#8b6a36)}
+.partner-theme .hero{background:linear-gradient(115deg,#123c68,#247b91)}
+.hero h2{font:800 21px Manrope;margin:0 0 7px}
+.hero p{font-size:13px;color:#e0eaf4;margin:0}
+.hero-mark{font:800 42px Manrope;color:#ffffff25}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.metric{background:#fff;border:1px solid #e4eaf1;border-radius:16px;padding:17px;box-shadow:0 9px 25px #18324d0a;min-width:0}
+.admin-theme .metric{border-top:3px solid var(--gold)}
+.metric-label{font-size:11px;color:#8190a2;font-weight:700}
+.metric-value{font:800 23px Manrope;color:#1b3552;margin:9px 0 4px;overflow-wrap:anywhere}
+.metric-note{font-size:10px;color:#91a0b1}
+.metric-icon{float:right;background:#edf4fa;color:#2b668e;padding:8px;border-radius:10px}
+.panel{background:#fff;border:1px solid #e3eaf2;border-radius:16px;padding:18px;margin-bottom:17px;box-shadow:0 10px 28px #29496709;min-width:0}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.panel h3{font:800 15px Manrope;margin:0;color:#203a57}
+.panel-desc{font-size:11px;color:var(--muted);margin-top:5px}
+.table-wrap{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:590px;font-size:12px}
+th{text-align:left;background:#f3f6fa;color:#63758a;padding:11px 9px;font-size:10px;letter-spacing:.4px}
+td{padding:12px 9px;border-bottom:1px solid #edf1f5;color:#40546b;vertical-align:top}
+tr:last-child td{border-bottom:0}
+.status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:800;background:#edf2f7;color:#52677d}
+.status.approved,.status.disbursed,.status.verified,.status.received,.status.accepted{background:#e1f5ec;color:#167354}
+.status.rejected,.status.declined{background:#ffeded;color:#b3424b}
+.status.pending,.status.under-process,.status.login{background:#fff3dd;color:#9a6b20}
+.status.new-lead{background:#e6f1ff;color:#2867a0}
+.cards-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.info-card{border:1px solid #e4eaf1;border-radius:13px;padding:15px;background:linear-gradient(145deg,#fff,#f8fbff)}
+.info-card h4{margin:0 0 7px;font-size:14px;color:#233c58}
+.info-card p{margin:5px 0;color:#72839a;font-size:12px;line-height:1.5}
+.clickable{cursor:pointer;transition:.2s}
+.clickable:hover{transform:translateY(-2px);box-shadow:0 12px 25px #203d5a14}
+.payout-box{background:linear-gradient(125deg,#fff8e9,#fff);border:1px solid #efdbad;border-radius:14px;padding:16px}
+.payout-amount{font:800 24px Manrope;color:#815f27;margin-top:8px}
+.empty{text-align:center;padding:30px 14px;color:#8997a8;font-size:13px}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:100;background:#142943;color:white;padding:12px 17px;border-radius:11px;box-shadow:0 10px 35px #0003;font-size:13px;max-width:90%;text-align:center}
+.mobile-overlay{display:none}
+.checkline{display:flex;gap:9px;align-items:flex-start;font-size:12px;color:#52647a;margin:12px 0}
+.checkline input{margin-top:2px}
+.hint{font-size:11px;color:#8190a2;margin-top:5px}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){
+.sidebar{transform:translateX(-105%);transition:.25s;width:270px}
+.sidebar.open{transform:translateX(0)}
+.mobile-overlay.show{display:block;position:fixed;inset:0;background:#0b1b2d77;z-index:9}
+.main{margin-left:0;padding:17px 13px 38px}
+.menu-toggle{display:block}
+.page-title{font-size:18px}
+.hero{padding:18px}
+.hero h2{font-size:18px}
+.grid{gap:9px}
+.metric{padding:13px}
+.metric-value{font-size:20px}
+.panel{padding:14px}
+.cards-list{grid-template-columns:1fr}
+.auth-card{padding:22px}
+}
 </style>
 </head>
+
 <body>
-<div id="authScreen"><div class="auth-card">
-<div class="logo">DAKSHIV <span>FINSERV</span></div><div class="tagline">GROW WITH US.</div>
-<div id="loginBox"><div class="auth-title">Welcome back</div><div class="muted">Sign in to your professional workspace.</div>
-<form id="loginForm"><div class="field"><label>Email address</label><input id="loginEmail" type="email" required placeholder="Enter your email"></div><div class="field"><label>Password</label><input id="loginPassword" type="password" required placeholder="Enter password"></div><button class="primary full" type="submit">Sign In →</button></form>
-<div class="auth-switch">New partner? <a onclick="showRegister()">Create an account</a></div></div>
-<div id="registerBox" class="hidden"><div class="auth-title">Partner registration</div><div class="muted">Registration is free. Case-specific charges, if any, are communicated after lead submission.</div>
+
+<div id="authScreen">
+<div class="auth-card">
+<div class="logo">DAKSHIV <span>FINSERV</span></div>
+<div class="tagline">GROW WITH US.</div>
+
+<div id="loginBox">
+<div class="auth-title">Welcome back</div>
+<div class="muted">Sign in to your professional workspace.</div>
+
+<form id="loginForm">
+<div class="field">
+<label>Email address</label>
+<input id="loginEmail" type="email" required placeholder="Enter your email">
+</div>
+<div class="field">
+<label>Password</label>
+<input id="loginPassword" type="password" required placeholder="Enter password">
+</div>
+<button class="primary full" type="submit">Sign In →</button>
+</form>
+
+<div class="auth-switch">
+<a onclick="forgotPassword()">Forgot password?</a>
+</div>
+<div class="auth-switch">
+New partner? <a onclick="showRegister()">Create an account</a>
+</div>
+</div>
+
+<div id="registerBox" class="hidden">
+<div class="auth-title">Partner registration</div>
+<div class="muted">Registration is free. Case-specific charges, if any, are communicated after lead submission.</div>
+
 <form id="registerForm">
 <div class="cards-list">
 <div class="field"><label>Full name / Business name *</label><input id="regName" required></div>
-<div class="field"><label>Partner type *</label><select id="regType" required><option value="">Select type</option><option>DSA</option><option>DST</option><option>Broker</option></select></div>
+<div class="field"><label>Partner type *</label>
+<select id="regType" required>
+<option value="">Select type</option>
+<option>DSA</option><option>DST</option><option>Broker</option>
+</select></div>
 <div class="field"><label>Mobile number *</label><input id="regPhone" required inputmode="numeric" maxlength="10" pattern="[0-9]{10}"></div>
 <div class="field"><label>Email address *</label><input id="regEmail" type="email" required></div>
 <div class="field"><label>Password *</label><input id="regPassword" type="password" minlength="6" required></div>
@@ -47,194 +182,1240 @@
 <div class="field"><label>IFSC code *</label><input id="regIfsc" required maxlength="11"></div>
 <div class="field"><label>Cancelled cheque / Passbook *</label><input id="regCheque" type="file" accept=".pdf,image/*" required></div>
 </div>
-<div class="panel"><b style="font-size:13px">Partner Agreement</b><p class="muted">I confirm that the information and documents provided are correct. I understand that registration has no joining, monthly or yearly fee. Any case-specific consultancy/service charge will be communicated separately after lead creation and will require my acceptance. Loan approval is not guaranteed. I will protect customer information and follow applicable laws and company policies. Payout terms are separate and will be communicated independently. Fraud or policy violations may result in suspension, subject to applicable law.</p>
-<label class="checkline"><input id="regAgreement" type="checkbox" required><span>I have read and accept the Partner Agreement (Version 1.0).</span></label></div>
-<button class="primary full" type="submit">Submit KYC & Register →</button>
-</form><div class="auth-switch">Already registered? <a onclick="showLogin()">Sign in</a></div></div>
-</div></div>
 
-<div id="app" class="hidden"><div class="mobile-overlay" id="overlay" onclick="toggleMenu()"></div>
-<aside class="sidebar" id="sidebar"><div class="brand-block"><div class="logo">DAKSHIV <span>FINSERV</span></div><div class="tagline">GROW WITH US.</div></div><div class="nav-label">WORKSPACE</div><nav id="navigation"></nav><div class="sidebar-bottom"><div class="user-mini" id="sideName">User</div><div class="user-mini"><small id="sideRole">Account</small></div><button class="logout" onclick="logout()">↪ &nbsp; Sign Out</button></div></aside>
-<main class="main"><div class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="menu-toggle" onclick="toggleMenu()">☰</button><div><div class="page-title" id="pageTitle">Dashboard</div><div class="page-subtitle" id="pageSubtitle">Your business at a glance</div></div></div><span class="role-chip" id="roleChip">PARTNER</span></div><div id="content"></div></main></div>
+<div class="panel">
+<b style="font-size:13px">Partner Agreement</b>
+<p class="muted">
+I confirm that the information and documents provided are correct. I understand that registration has no joining, monthly or yearly fee. Any case-specific consultancy/service charge will be communicated separately after lead creation and will require my acceptance. Loan approval is not guaranteed. I will protect customer information and follow applicable laws and company policies. Payout terms are separate and will be communicated independently. Fraud or policy violations may result in suspension, subject to applicable law.
+</p>
+<label class="checkline">
+<input id="regAgreement" type="checkbox" required>
+<span>I have read and accept the Partner Agreement (Version 1.0).</span>
+</label>
+</div>
+
+<button class="primary full" type="submit">Submit KYC & Register →</button>
+</form>
+
+<div class="auth-switch">
+Already registered? <a onclick="showLogin()">Sign in</a>
+</div>
+</div>
+</div>
+</div>
+
+<div id="app" class="hidden">
+<div class="mobile-overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<aside class="sidebar" id="sidebar">
+<div class="brand-block">
+<div class="logo">DAKSHIV <span>FINSERV</span></div>
+<div class="tagline">GROW WITH US.</div>
+</div>
+<div class="nav-label">WORKSPACE</div>
+<nav id="navigation"></nav>
+<div class="sidebar-bottom">
+<div class="user-mini" id="sideName">User</div>
+<div class="user-mini"><small id="sideRole">Account</small></div>
+<button class="logout" onclick="logout()">↪ &nbsp; Sign Out</button>
+</div>
+</aside>
+
+<main class="main">
+<div class="topbar">
+<div style="display:flex;align-items:center;gap:12px">
+<button class="menu-toggle" onclick="toggleMenu()">☰</button>
+<div>
+<div class="page-title" id="pageTitle">Dashboard</div>
+<div class="page-subtitle" id="pageSubtitle">Your business at a glance</div>
+</div>
+</div>
+<span class="role-chip" id="roleChip">PARTNER</span>
+</div>
+<div id="content"></div>
+</main>
+</div>
+
 <div id="toast" class="toast hidden"></div>
 
 <script>
 const SUPABASE_URL="https://eldlukslebsrncoytsrg.supabase.co";
 const SUPABASE_KEY="sb_publishable_KLKkwyi1-m_yrvvX2O4wZQ_ayuh-kaZ";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
 const $=id=>document.getElementById(id);
 let currentUser=null,profile=null,privateDetails=null,currentPage="dashboard",isAdmin=false;
 let cachedLeads=[],cachedPartners=[],cachedPayouts=[];
 const BUCKET="partner-kyc";
-function toast(m){const t=$("toast");t.textContent=m;t.classList.remove("hidden");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.add("hidden"),3500)}
+
+function toast(m){
+const t=$("toast");
+t.textContent=m;
+t.classList.remove("hidden");
+clearTimeout(window.toastTimer);
+window.toastTimer=setTimeout(()=>t.classList.add("hidden"),4000);
+}
 function money(v){return "₹"+Number(v||0).toLocaleString("en-IN",{maximumFractionDigits:2})}
 function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function date(v){return v?new Date(v).toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}):"-"}
 function statusClass(s){return String(s||"pending").toLowerCase().replace(/\s+/g,"-")}
 function statusTag(s){return `<span class="status ${statusClass(s)}">${safe(s||"Pending")}</span>`}
-function showLogin(){$("loginBox").classList.remove("hidden");$("registerBox").classList.add("hidden")}
-function showRegister(){$("loginBox").classList.add("hidden");$("registerBox").classList.remove("hidden")}
-function toggleMenu(){$("sidebar").classList.toggle("open");$("overlay").classList.toggle("show")}
-function setTitle(t,s="Manage your business workspace"){$("pageTitle").textContent=t;$("pageSubtitle").textContent=s}
-function navItems(){if(isAdmin)return [["dashboard","▦","Overview"],["partners","♙","Partners & KYC"],["leads","▤","All Leads"],["charges","₹","Case Charges"],["income","◈","Company Income"],["offers","✧","Bank Offers"],["announcements","◉","Announcements"],["payouts","₹","Payout Management"]];return [["dashboard","▦","Dashboard"],["leads","▤","My Leads"],["charges","₹","My Case Charges"],["payouts","₹","My Payouts"]]}
-function renderNav(){$("navigation").innerHTML=navItems().map(([id,ic,n])=>`<button class="nav-btn ${currentPage===id?"active":""}" onclick="go('${id}')"><span class="nav-icon">${ic}</span>${n}</button>`).join("")}
-function go(p){currentPage=p;renderNav();$("sidebar").classList.remove("open");$("overlay").classList.remove("show");renderPage()}
-function hero(t,s,m="DF"){return `<div class="hero"><div><h2>${t}</h2><p>${s}</p></div><div class="hero-mark">${m}</div></div>`}
-function metric(l,v,ic,n="",click=""){return `<div class="metric ${click?"clickable":""}" ${click?`onclick="go('${click}')"`:""}><span class="metric-icon">${ic}</span><div class="metric-label">${l}</div><div class="metric-value">${v}</div><div class="metric-note">${n}</div></div>`}
-async function uploadFile(file,userId,label){if(!file)return null;const ext=(file.name.split(".").pop()||"file").toLowerCase();const path=`${userId}/${Date.now()}-${label}.${ext}`;const {error}=await db.storage.from(BUCKET).upload(path,file,{upsert:false,contentType:file.type||"application/octet-stream"});if(error)throw error;return path}
+
+function showLogin(){
+$("loginBox").classList.remove("hidden");
+$("registerBox").classList.add("hidden");
+}
+function showRegister(){
+$("loginBox").classList.add("hidden");
+$("registerBox").classList.remove("hidden");
+}
+function toggleMenu(){
+$("sidebar").classList.toggle("open");
+$("overlay").classList.toggle("show");
+}
+function setTitle(t,s="Manage your business workspace"){
+$("pageTitle").textContent=t;
+$("pageSubtitle").textContent=s;
+}
+function navItems(){
+if(isAdmin)return [
+["dashboard","▦","Overview"],
+["partners","♙","Partners & KYC"],
+["leads","▤","All Leads"],
+["charges","₹","Case Charges"],
+["income","◈","Company Income"],
+["offers","✧","Bank Offers"],
+["announcements","◉","Announcements"],
+["payouts","₹","Payout Management"]
+];
+return [
+["dashboard","▦","Dashboard"],
+["leads","▤","My Leads"],
+["charges","₹","My Case Charges"],
+["payouts","₹","My Payouts"],
+["offers","✧","Bank Offers"],
+["announcements","◉","Announcements"]
+];
+}
+function renderNav(){
+$("navigation").innerHTML=navItems().map(([id,ic,n])=>
+`<button class="nav-btn ${currentPage===id?"active":""}" onclick="go('${id}')"><span class="nav-icon">${ic}</span>${n}</button>`
+).join("");
+}
+function go(p){
+currentPage=p;
+renderNav();
+$("sidebar").classList.remove("open");
+$("overlay").classList.remove("show");
+renderPage();
+}
+function hero(t,s,m="DF"){
+return `<div class="hero"><div><h2>${t}</h2><p>${s}</p></div><div class="hero-mark">${m}</div></div>`;
+}
+function metric(l,v,ic,n="",click=""){
+return `<div class="metric ${click?"clickable":""}" ${click?`onclick="go('${click}')"`:""}><span class="metric-icon">${ic}</span><div class="metric-label">${l}</div><div class="metric-value">${v}</div><div class="metric-note">${n}</div></div>`;
+}
+
+async function uploadFile(file,userId,label){
+if(!file)throw new Error("Please upload all required KYC documents.");
+const ext=(file.name.split(".").pop()||"file").toLowerCase();
+const path=`${userId}/${Date.now()}-${label}.${ext}`;
+const {error}=await db.storage.from(BUCKET).upload(path,file,{upsert:false,contentType:file.type||"application/octet-stream"});
+if(error)throw error;
+return path;
+}
+
+/* REGISTRATION: existing accounts are not registered again */
 async function registerPartner(e){
- e.preventDefault();const b=e.submitter;b.disabled=true;b.textContent="Uploading KYC & creating account…";
- try{
-  if($("regAccount").value.trim()!==$("regAccount2").value.trim())throw new Error("Bank account numbers do not match.");
-  const pan=$("regPan").value.trim().toUpperCase(),ifsc=$("regIfsc").value.trim().toUpperCase();
-  if(!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan))throw new Error("Please enter a valid PAN number.");
-  if(!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(ifsc))throw new Error("Please enter a valid IFSC code.");
-  const {data,error}=await db.auth.signUp({email:$("regEmail").value.trim(),password:$("regPassword").value,options:{data:{full_name:$("regName").value.trim(),phone:$("regPhone").value.trim()}}});
-  if(error)throw error;if(!data.user)throw new Error("Account could not be created.");
-  const uid=data.user.id;
-  const panPath=await uploadFile($("regPanFile").files[0],uid,"pan");
-  const addressPath=await uploadFile($("regAddressFile").files[0],uid,"address-proof");
-  const chequePath=await uploadFile($("regCheque").files[0],uid,"bank-proof");
-  const row={partner_id:uid,partner_type:$("regType").value,pan_number:pan,gst_number:$("regGst").value.trim()||null,address:$("regAddress").value.trim(),pan_document_path:panPath,address_document_path:addressPath,account_holder_name:$("regHolder").value.trim(),bank_name:$("regBank").value.trim(),account_number:$("regAccount").value.trim(),ifsc_code:ifsc,cancelled_cheque_path:chequePath,kyc_status:"Pending",bank_status:"Pending",agreement_accepted:true,agreement_accepted_at:new Date().toISOString(),agreement_version:"1.0"};
-  const {error:de}=await db.from("partner_private_details").insert(row);if(de)throw de;
-  toast(data.session?"Registration submitted. Admin verification pending.":"Registration submitted. Confirm your email if prompted, then sign in after Admin approval.");
-  showLogin();$("registerForm").reset();
- }catch(err){toast("Registration error: "+err.message)}
- finally{b.disabled=false;b.textContent="Submit KYC & Register →"}
+e.preventDefault();
+const b=e.submitter;
+b.disabled=true;
+b.textContent="Creating account…";
+
+try{
+const email=$("regEmail").value.trim().toLowerCase();
+const password=$("regPassword").value;
+
+if($("regAccount").value.trim()!==$("regAccount2").value.trim())
+throw new Error("Bank account numbers do not match.");
+
+const pan=$("regPan").value.trim().toUpperCase();
+const ifsc=$("regIfsc").value.trim().toUpperCase();
+
+if(!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan))
+throw new Error("Please enter a valid PAN number.");
+
+if(!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(ifsc))
+throw new Error("Please enter a valid IFSC code.");
+
+if(!$("regAgreement").checked)
+throw new Error("Please accept the Partner Agreement.");
+
+const {data,error}=await db.auth.signUp({
+email,
+password,
+options:{
+data:{
+full_name:$("regName").value.trim(),
+phone:$("regPhone").value.trim()
 }
+}
+});
+
+if(error){
+const msg=String(error.message||"").toLowerCase();
+if(msg.includes("already")||msg.includes("registered")||msg.includes("exists")){
+$("loginEmail").value=email;
+showLogin();
+throw new Error("This email may already be registered. Please Sign In or use Forgot Password.");
+}
+throw error;
+}
+
+if(!data.user)throw new Error("Account could not be created.");
+
+/* Supabase may return an obfuscated user for an existing account.
+   Do not upload KYC or create another partner record in that case. */
+if(Array.isArray(data.user.identities)&&data.user.identities.length===0){
+$("loginEmail").value=email;
+showLogin();
+throw new Error("This account may already exist. Please Sign In or use Forgot Password.");
+}
+
+const uid=data.user.id;
+const panPath=await uploadFile($("regPanFile").files[0],uid,"pan");
+const addressPath=await uploadFile($("regAddressFile").files[0],uid,"address-proof");
+const chequePath=await uploadFile($("regCheque").files[0],uid,"bank-proof");
+
+const row={
+partner_id:uid,
+partner_type:$("regType").value,
+pan_number:pan,
+gst_number:$("regGst").value.trim()||null,
+address:$("regAddress").value.trim(),
+pan_document_path:panPath,
+address_document_path:addressPath,
+account_holder_name:$("regHolder").value.trim(),
+bank_name:$("regBank").value.trim(),
+account_number:$("regAccount").value.trim(),
+ifsc_code:ifsc,
+cancelled_cheque_path:chequePath,
+kyc_status:"Pending",
+bank_status:"Pending",
+agreement_accepted:true,
+agreement_accepted_at:new Date().toISOString(),
+agreement_version:"1.0"
+};
+
+const {error:de}=await db.from("partner_private_details").insert(row);
+if(de)throw de;
+
+$("registerForm").reset();
+$("loginEmail").value=email;
+showLogin();
+
+toast(data.session
+?"Registration submitted. Admin verification pending."
+:"Registration submitted. Confirm your email if prompted, then sign in.");
+
+}catch(err){
+toast("Registration: "+err.message);
+}finally{
+b.disabled=false;
+b.textContent="Submit KYC & Register →";
+}
+}
+
 $("registerForm").addEventListener("submit",registerPartner);
-$("loginForm").addEventListener("submit",async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;b.textContent="Signing in…";const {error}=await db.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPassword").value});b.disabled=false;b.textContent="Sign In →";if(error){toast(error.message);return}await startApp()});
-async function logout(){await db.auth.signOut();location.reload()}
+
+/* LOGIN */
+$("loginForm").addEventListener("submit",async e=>{
+e.preventDefault();
+const b=e.submitter;
+b.disabled=true;
+b.textContent="Signing in…";
+
+try{
+const {error}=await db.auth.signInWithPassword({
+email:$("loginEmail").value.trim().toLowerCase(),
+password:$("loginPassword").value
+});
+if(error)throw error;
+await startApp();
+}catch(err){
+toast("Login error: "+err.message);
+}finally{
+b.disabled=false;
+b.textContent="Sign In →";
+}
+});
+
+/* PASSWORD RESET */
+async function forgotPassword(){
+const email=$("loginEmail").value.trim().toLowerCase();
+if(!email){
+toast("Enter your registered email address first.");
+return;
+}
+const {error}=await db.auth.resetPasswordForEmail(email,{
+redirectTo:location.origin+location.pathname
+});
+if(error){toast(error.message);return}
+toast("If this email is registered, a password reset link will be sent.");
+}
+
+async function logout(){
+await db.auth.signOut();
+location.reload();
+}
+
+/* APP START */
 async function startApp(){
- const {data:{user},error}=await db.auth.getUser();if(error||!user){$("authScreen").classList.remove("hidden");$("app").classList.add("hidden");return}
- currentUser=user;const {data:p,error:pe}=await db.from("profiles").select("*").eq("id",user.id).maybeSingle();if(pe){toast("Profile error: "+pe.message);return}if(!p){toast("Profile not found. Please contact Admin.");return}
- profile=p;isAdmin=p.role==="admin";
- if(!isAdmin&&p.approval_status!=="approved"){
-  $("authScreen").classList.remove("hidden");$("app").classList.add("hidden");
-  $("loginBox").innerHTML=`<div class="auth-title">Verification pending</div><p class="muted">Your application is awaiting Admin KYC, bank verification and approval. Please contact Dakshiv Finserv Admin.</p><button class="secondary full" onclick="logout()">Sign Out</button>`;return;
- }
- if(!isAdmin){const {data:d,error:de}=await db.from("partner_private_details").select("*").eq("partner_id",user.id).maybeSingle();if(de){toast("Partner profile error: "+de.message);return}privateDetails=d}
- $("authScreen").classList.add("hidden");$("app").classList.remove("hidden");document.body.className=isAdmin?"admin-theme":"partner-theme";
- $("sideName").textContent=p.full_name||user.email;$("sideRole").textContent=isAdmin?"Administrator":`${privateDetails?.partner_type||"Partner"} · ${p.partner_code||"Partner ID pending"}`;$("roleChip").textContent=isAdmin?"ADMIN CONTROL":"PARTNER PORTAL";
- currentPage="dashboard";renderNav();await renderPage();
+const {data:{user},error}=await db.auth.getUser();
+
+if(error||!user){
+$("authScreen").classList.remove("hidden");
+$("app").classList.add("hidden");
+return;
 }
-async function renderPage(){const map={dashboard:renderDashboard,leads:renderLeads,partners:renderPartners,offers:renderOffers,announcements:renderAnnouncements,payouts:renderPayouts,charges:renderCharges,income:renderIncome};if(map[currentPage])await map[currentPage]()}
-async function getMyLeads(){let q=db.from("leads").select("*").order("created_at",{ascending:false});if(!isAdmin)q=q.eq("partner_id",currentUser.id);const {data,error}=await q;if(error)throw error;return data||[]}
-async function getMyPayouts(){let q=db.from("payouts").select(isAdmin?"*":"id,lead_id,payable_amount,approved,payment_status,created_at").order("created_at",{ascending:false});if(!isAdmin)q=q.eq("partner_id",currentUser.id);const {data,error}=await q;if(error)throw error;return data||[]}
+
+currentUser=user;
+
+const {data:p,error:pe}=await db.from("profiles")
+.select("*").eq("id",user.id).maybeSingle();
+
+if(pe){
+toast("Profile error: "+pe.message);
+return;
+}
+if(!p){
+toast("Profile not found. Please contact Admin.");
+await db.auth.signOut();
+return;
+}
+
+profile=p;
+isAdmin=p.role==="admin";
+
+if(!isAdmin&&p.approval_status!=="approved"){
+$("authScreen").classList.remove("hidden");
+$("app").classList.add("hidden");
+$("loginBox").innerHTML=`
+<div class="auth-title">Verification pending</div>
+<p class="muted">Your application is awaiting Admin KYC, bank verification and approval. Please contact Dakshiv Finserv Admin.</p>
+<button class="secondary full" onclick="logout()">Sign Out</button>`;
+return;
+}
+
+if(!isAdmin){
+const {data:d,error:de}=await db.from("partner_private_details")
+.select("*").eq("partner_id",user.id).maybeSingle();
+if(de){toast("Partner profile error: "+de.message);return}
+privateDetails=d;
+}
+
+$("authScreen").classList.add("hidden");
+$("app").classList.remove("hidden");
+document.body.className=isAdmin?"admin-theme":"partner-theme";
+
+$("sideName").textContent=p.full_name||user.email;
+$("sideRole").textContent=isAdmin
+?"Administrator"
+:`${privateDetails?.partner_type||"Partner"} · ${p.partner_code||"Partner ID pending"}`;
+
+$("roleChip").textContent=isAdmin?"ADMIN CONTROL":"PARTNER PORTAL";
+currentPage="dashboard";
+renderNav();
+await renderPage();
+}
+
+async function renderPage(){
+const map={
+dashboard:renderDashboard,
+leads:renderLeads,
+partners:renderPartners,
+offers:renderOffers,
+announcements:renderAnnouncements,
+payouts:renderPayouts,
+charges:renderCharges,
+income:renderIncome
+};
+if(map[currentPage])await map[currentPage]();
+}
+
+async function getMyLeads(){
+let q=db.from("leads").select("*").order("created_at",{ascending:false});
+if(!isAdmin)q=q.eq("partner_id",currentUser.id);
+const {data,error}=await q;
+if(error)throw error;
+return data||[];
+}
+
+async function getMyPayouts(){
+let q=db.from("payouts")
+.select(isAdmin?"*":"id,lead_id,payable_amount,approved,payment_status,created_at")
+.order("created_at",{ascending:false});
+if(!isAdmin)q=q.eq("partner_id",currentUser.id);
+const {data,error}=await q;
+if(error)throw error;
+return data||[];
+}
+
+/* DASHBOARD */
 async function renderDashboard(){
- setTitle(isAdmin?"Executive Overview":"Partner Dashboard",isAdmin?"Business control centre":"Your business and financial overview");$("content").innerHTML='<div class="empty">Loading dashboard…</div>';
- try{
-  const [leads,payouts]=await Promise.all([getMyLeads(),getMyPayouts()]);cachedLeads=leads;cachedPayouts=payouts;
-  if(isAdmin){
-   const [pr,inc,charges]=await Promise.all([db.from("profiles").select("*").eq("role","partner"),db.from("company_income").select("*"),db.from("partner_case_charges").select("id")]);
-   if(pr.error)throw pr.error;if(inc.error)throw inc.error;if(charges.error)throw charges.error;cachedPartners=pr.data||[];
-   const received=(inc.data||[]).filter(x=>x.payment_status==="Received").reduce((s,x)=>s+Number(x.amount),0),pending=(inc.data||[]).filter(x=>x.payment_status==="Pending").reduce((s,x)=>s+Number(x.amount),0);
-   $("content").innerHTML=hero("Welcome to Admin Command Centre","Manage partners, leads, case charges, company income and payouts.")+
-   `<div class="grid">${metric("Total Partners",cachedPartners.length,"♙","Registered partners","partners")}${metric("Pending Approval",cachedPartners.filter(x=>x.approval_status!=="approved").length,"◷","Awaiting KYC / approval","partners")}${metric("Total Leads",leads.length,"▤","All partner leads","leads")}${metric("Disbursed Cases",leads.filter(x=>x.status==="Disbursed").length,"✓","Successful cases","leads")}</div>
-   <div class="grid">${metric("Company Income Received",money(received),"₹","Received company income","income")}${metric("Company Income Pending",money(pending),"◷","Pending collections","income")}${metric("Case Charges",charges.data.length,"₹","Partner case charges","charges")}${metric("Payout Records",payouts.length,"◈","Separate partner payouts","payouts")}</div>
-   <div class="panel"><div class="panel-head"><div><h3>Recent Leads</h3><div class="panel-desc">Latest customer enquiries</div></div><button class="small-btn" onclick="go('leads')">View all →</button></div>${leadTable(leads.slice(0,6),true)}</div>`;
-  }else{
-   const total=payouts.reduce((s,p)=>s+Number(p.payable_amount||0),0),newCount=leads.filter(l=>["New Lead","Login","Under Process"].includes(l.status)).length;
-   const login=leads.reduce((s,l)=>s+Number(l.login_amount||0),0),approved=leads.reduce((s,l)=>s+Number(l.approved_amount||0),0),disbursed=leads.reduce((s,l)=>s+Number(l.disbursed_amount||0),0);
-   $("content").innerHTML=hero("Welcome, "+safe(profile.full_name||"Partner"),"Build relationships. Grow business. Grow with Dakshiv Finserv.")+
-   `<div class="grid">${metric("Total Leads",leads.length,"▤","Your submitted customers","leads")}${metric("Active Cases",newCount,"◷","Cases in progress","leads")}${metric("Approved Payouts",payouts.filter(p=>p.approved).length,"✓","Payout entries","payouts")}${metric("Your Payable",money(total),"₹","Your payout amount only","payouts")}</div>
-   <div class="grid">${metric("Login Amount",money(login),"↗","Your lead login amount","leads")}${metric("Approval Amount",money(approved),"✓","Your approved loan amount","leads")}${metric("Disbursement Amount",money(disbursed),"₹","Your disbursed loan amount","leads")}${metric("Partner ID",safe(profile.partner_code||"Pending"),"DF","Your approved partner code")}</div>
-   <div class="grid">${metric("Submit New Lead","＋","＋","Add a customer enquiry","leads")}${metric("Case Charges","View","₹","Review and accept case charges","charges")}${metric("My Payouts","View","₹","Payable amount and status","payouts")}</div>
-   <div class="panel"><div class="panel-head"><div><h3>Recent Lead Activity</h3><div class="panel-desc">Your latest submitted leads</div></div><button class="small-btn" onclick="go('leads')">All Leads →</button></div>${leadTable(leads.slice(0,5),false)}</div>`;
-  }
- }catch(e){$("content").innerHTML=`<div class="panel">Unable to load dashboard: ${safe(e.message)}</div>`}
+setTitle(isAdmin?"Executive Overview":"Partner Dashboard",
+isAdmin?"Business control centre":"Your business and financial overview");
+
+$("content").innerHTML='<div class="empty">Loading dashboard…</div>';
+
+try{
+const [leads,payouts]=await Promise.all([getMyLeads(),getMyPayouts()]);
+cachedLeads=leads;
+cachedPayouts=payouts;
+
+if(isAdmin){
+const [pr,inc,charges]=await Promise.all([
+db.from("profiles").select("*").eq("role","partner"),
+db.from("company_income").select("*"),
+db.from("partner_case_charges").select("id")
+]);
+
+if(pr.error)throw pr.error;
+if(inc.error)throw inc.error;
+if(charges.error)throw charges.error;
+
+cachedPartners=pr.data||[];
+
+const received=(inc.data||[])
+.filter(x=>x.payment_status==="Received")
+.reduce((s,x)=>s+Number(x.amount),0);
+
+const pending=(inc.data||[])
+.filter(x=>x.payment_status==="Pending")
+.reduce((s,x)=>s+Number(x.amount),0);
+
+$("content").innerHTML=
+hero("Welcome to Admin Command Centre","Manage partners, leads, case charges, company income and payouts.")+
+`<div class="grid">
+${metric("Total Partners",cachedPartners.length,"♙","Registered partners","partners")}
+${metric("Pending Approval",cachedPartners.filter(x=>x.approval_status!=="approved").length,"◷","Awaiting KYC / approval","partners")}
+${metric("Total Leads",leads.length,"▤","All partner leads","leads")}
+${metric("Disbursed Cases",leads.filter(x=>x.status==="Disbursed").length,"✓","Successful cases","leads")}
+</div>
+<div class="grid">
+${metric("Company Income Received",money(received),"₹","Received company income","income")}
+${metric("Company Income Pending",money(pending),"◷","Pending collections","income")}
+${metric("Case Charges",charges.data.length,"₹","Partner case charges","charges")}
+${metric("Payout Records",payouts.length,"◈","Separate partner payouts","payouts")}
+</div>
+<div class="panel">
+<div class="panel-head"><div><h3>Recent Leads</h3><div class="panel-desc">Latest customer enquiries</div></div>
+<button class="small-btn" onclick="go('leads')">View all →</button></div>
+${leadTable(leads.slice(0,6),true)}
+</div>`;
+}else{
+const total=payouts.reduce((s,p)=>s+Number(p.payable_amount||0),0);
+const newCount=leads.filter(l=>["New Lead","Login","Under Process"].includes(l.status)).length;
+const login=leads.reduce((s,l)=>s+Number(l.login_amount||0),0);
+const approved=leads.reduce((s,l)=>s+Number(l.approved_amount||0),0);
+const disbursed=leads.reduce((s,l)=>s+Number(l.disbursed_amount||0),0);
+
+$("content").innerHTML=
+hero("Welcome, "+safe(profile.full_name||"Partner"),"Build relationships. Grow business. Grow with Dakshiv Finserv.")+
+`<div class="grid">
+${metric("Total Leads",leads.length,"▤","Your submitted customers","leads")}
+${metric("Active Cases",newCount,"◷","Cases in progress","leads")}
+${metric("Approved Payouts",payouts.filter(p=>p.approved).length,"✓","Payout entries","payouts")}
+${metric("Your Payable",money(total),"₹","Your payout amount only","payouts")}
+</div>
+<div class="grid">
+${metric("Login Amount",money(login),"↗","Your lead login amount","leads")}
+${metric("Approval Amount",money(approved),"✓","Your approved loan amount","leads")}
+${metric("Disbursement Amount",money(disbursed),"₹","Your disbursed loan amount","leads")}
+${metric("Partner ID",safe(profile.partner_code||"Pending"),"DF","Your approved partner code")}
+</div>
+<div class="grid">
+${metric("Submit New Lead","＋","＋","Add a customer enquiry","leads")}
+${metric("Case Charges","View","₹","Review and accept case charges","charges")}
+${metric("My Payouts","View","₹","Payable amount and status","payouts")}
+</div>
+<div class="panel">
+<div class="panel-head"><div><h3>Recent Lead Activity</h3><div class="panel-desc">Your latest submitted leads</div></div>
+<button class="small-btn" onclick="go('leads')">All Leads →</button></div>
+${leadTable(leads.slice(0,5),false)}
+</div>`;
 }
-function leadTable(rows,admin){if(!rows.length)return '<div class="empty">No leads found yet.</div>';return `<div class="table-wrap"><table><thead><tr><th>Customer</th><th>Product</th>${admin?"<th>Partner</th>":""}<th>Bank</th><th>Status</th><th>Date</th></tr></thead><tbody>${rows.map(l=>`<tr><td><b>${safe(l.customer_name)}</b><br><span class="muted">${safe(l.phone)}</span></td><td>${safe(l.product_type||"-")}</td>${admin?`<td>${safe(l.partner_id).slice(0,8)}…</td>`:""}<td>${safe(l.bank_name||"-")}</td><td>${statusTag(l.status)}</td><td>${date(l.created_at)}</td></tr>`).join("")}</tbody></table></div>`}
+}catch(e){
+$("content").innerHTML=`<div class="panel">Unable to load dashboard: ${safe(e.message)}</div>`;
+}
+}
+
+function leadTable(rows,admin){
+if(!rows.length)return '<div class="empty">No leads found yet.</div>';
+return `<div class="table-wrap"><table>
+<thead><tr><th>Customer</th><th>Product</th>${admin?"<th>Partner</th>":""}<th>Bank</th><th>Status</th><th>Date</th></tr></thead>
+<tbody>${rows.map(l=>`<tr>
+<td><b>${safe(l.customer_name)}</b><br><span class="muted">${safe(l.phone)}</span></td>
+<td>${safe(l.product_type||"-")}</td>
+${admin?`<td>${safe(l.partner_id).slice(0,8)}…</td>`:""}
+<td>${safe(l.bank_name||"-")}</td><td>${statusTag(l.status)}</td><td>${date(l.created_at)}</td>
+</tr>`).join("")}</tbody></table></div>`;
+}
+
+/* LEADS */
 async function renderLeads(){
- setTitle(isAdmin?"Lead Management":"My Leads",isAdmin?"Review leads and update loan amounts":"Submit and track your customer enquiries");$("content").innerHTML='<div class="empty">Loading leads…</div>';
- try{const leads=await getMyLeads();cachedLeads=leads;
-  const form=!isAdmin?`<div class="panel"><div class="panel-head"><div><h3>Submit New Lead</h3><div class="panel-desc">Registration is free; any case charge is communicated separately</div></div></div><form id="leadForm"><div class="cards-list">
-  <div class="field"><label>Customer full name *</label><input name="customer_name" required></div><div class="field"><label>Customer mobile *</label><input name="phone" required maxlength="10" inputmode="numeric"></div>
-  <div class="field"><label>Loan product *</label><select name="product_type" required><option value="">Select product</option><option>Home Loan</option><option>Loan Against Property</option><option>Personal Loan</option><option>Business Loan</option><option>MSME Loan</option><option>Vehicle Loan</option><option>Other</option></select></div>
-  <div class="field"><label>Preferred Bank / NBFC</label><input name="bank_name"></div></div><div class="field"><label>Additional notes</label><textarea name="note" rows="2"></textarea></div><button class="primary" type="submit">＋ Submit Lead</button></form></div>`:"";
-  const table=leads.length?`<div class="table-wrap"><table><thead><tr><th>Customer</th><th>Product</th>${isAdmin?"<th>Partner</th>":""}<th>Bank</th><th>Status</th><th>Login ₹</th><th>Approved ₹</th><th>Disbursed ₹</th>${isAdmin?"<th>Update</th>":""}</tr></thead><tbody>${leads.map(l=>`<tr><td><b>${safe(l.customer_name)}</b><br><span class="muted">${safe(l.phone)}</span></td><td>${safe(l.product_type||"-")}</td>${isAdmin?`<td>${safe(l.partner_id).slice(0,8)}…</td>`:""}<td>${safe(l.bank_name||"-")}</td><td>${statusTag(l.status)}</td><td>${money(l.login_amount)}</td><td>${money(l.approved_amount)}</td><td>${money(l.disbursed_amount)}</td>${isAdmin?`<td><select onchange="updateLead('${l.id}',this.value)" style="padding:6px;border:1px solid #dce5ef;border-radius:8px"><option ${l.status==="New Lead"?"selected":""}>New Lead</option><option ${l.status==="Login"?"selected":""}>Login</option><option ${l.status==="Under Process"?"selected":""}>Under Process</option><option ${l.status==="Approved"?"selected":""}>Approved</option><option ${l.status==="Disbursed"?"selected":""}>Disbursed</option><option ${l.status==="Rejected"?"selected":""}>Rejected</option></select><button class="small-btn" onclick="editLeadAmounts('${l.id}',${Number(l.login_amount||0)},${Number(l.approved_amount||0)},${Number(l.disbursed_amount||0)})">Amounts</button></td>`:""}</tr>`).join("")}</tbody></table></div>`:'<div class="empty">No leads found.</div>';
-  $("content").innerHTML=form+`<div class="panel"><div class="panel-head"><div><h3>${isAdmin?"All Customer Leads":"All My Leads"}</h3><div class="panel-desc">${leads.length} records · Loan amounts shown for your own leads</div></div></div>${table}</div>`;
-  if(!isAdmin)$("leadForm").addEventListener("submit",submitLead);
- }catch(e){$("content").innerHTML=`<div class="panel">Error: ${safe(e.message)}</div>`}
+setTitle(isAdmin?"Lead Management":"My Leads",
+isAdmin?"Review leads and update loan amounts":"Submit and track your customer enquiries");
+$("content").innerHTML='<div class="empty">Loading leads…</div>';
+
+try{
+const leads=await getMyLeads();
+cachedLeads=leads;
+
+const form=!isAdmin?`
+<div class="panel">
+<div class="panel-head"><div><h3>Submit New Lead</h3><div class="panel-desc">Registration is free; any case charge is communicated separately</div></div></div>
+<form id="leadForm">
+<div class="cards-list">
+<div class="field"><label>Customer full name *</label><input name="customer_name" required></div>
+<div class="field"><label>Customer mobile *</label><input name="phone" required maxlength="10" inputmode="numeric"></div>
+<div class="field"><label>Loan product *</label>
+<select name="product_type" required>
+<option value="">Select product</option>
+<option>Home Loan</option><option>Loan Against Property</option><option>Personal Loan</option><option>Business Loan</option><option>MSME Loan</option><option>Vehicle Loan</option><option>Other</option>
+</select></div>
+<div class="field"><label>Preferred Bank / NBFC</label><input name="bank_name"></div>
+</div>
+<div class="field"><label>Additional notes</label><textarea name="note" rows="2"></textarea></div>
+<button class="primary" type="submit">＋ Submit Lead</button>
+</form></div>`:"";
+
+const table=leads.length?`
+<div class="table-wrap"><table>
+<thead><tr><th>Customer</th><th>Product</th>${isAdmin?"<th>Partner</th>":""}<th>Bank</th><th>Status</th><th>Login ₹</th><th>Approved ₹</th><th>Disbursed ₹</th>${isAdmin?"<th>Update</th>":""}</tr></thead>
+<tbody>${leads.map(l=>`<tr>
+<td><b>${safe(l.customer_name)}</b><br><span class="muted">${safe(l.phone)}</span></td>
+<td>${safe(l.product_type||"-")}</td>
+${isAdmin?`<td>${safe(l.partner_id).slice(0,8)}…</td>`:""}
+<td>${safe(l.bank_name||"-")}</td>
+<td>${statusTag(l.status)}</td>
+<td>${money(l.login_amount)}</td>
+<td>${money(l.approved_amount)}</td>
+<td>${money(l.disbursed_amount)}</td>
+${isAdmin?`<td>
+<select onchange="updateLead('${l.id}',this.value)" style="padding:6px;border:1px solid #dce5ef;border-radius:8px">
+<option ${l.status==="New Lead"?"selected":""}>New Lead</option>
+<option ${l.status==="Login"?"selected":""}>Login</option>
+<option ${l.status==="Under Process"?"selected":""}>Under Process</option>
+<option ${l.status==="Approved"?"selected":""}>Approved</option>
+<option ${l.status==="Disbursed"?"selected":""}>Disbursed</option>
+<option ${l.status==="Rejected"?"selected":""}>Rejected</option>
+</select>
+<button class="small-btn" onclick="editLeadAmounts('${l.id}',${Number(l.login_amount||0)},${Number(l.approved_amount||0)},${Number(l.disbursed_amount||0)})">Amounts</button>
+</td>`:""}
+</tr>`).join("")}</tbody></table></div>`:'<div class="empty">No leads found.</div>';
+
+$("content").innerHTML=form+
+`<div class="panel"><div class="panel-head"><div><h3>${isAdmin?"All Customer Leads":"All My Leads"}</h3><div class="panel-desc">${leads.length} records · Loan amounts shown for your own leads</div></div></div>${table}</div>`;
+
+if(!isAdmin)$("leadForm").addEventListener("submit",submitLead);
+}catch(e){
+$("content").innerHTML=`<div class="panel">Error: ${safe(e.message)}</div>`;
 }
-async function submitLead(e){e.preventDefault();const b=e.submitter;b.disabled=true;const f=new FormData(e.target);const row={partner_id:currentUser.id,customer_name:f.get("customer_name").trim(),phone:f.get("phone").trim(),product_type:f.get("product_type"),bank_name:f.get("bank_name").trim(),status:"New Lead",note:f.get("note").trim()};const {error}=await db.from("leads").insert(row);b.disabled=false;if(error){toast(error.message);return}toast("Lead submitted successfully.");await renderLeads()}
-async function updateLead(id,status){const {error}=await db.from("leads").update({status}).eq("id",id);if(error){toast(error.message);return}toast("Lead status updated.");await renderLeads()}
-async function editLeadAmounts(id,login,approved,disbursed){const a=prompt("Login Amount (₹)",login);if(a===null)return;const b=prompt("Approved Amount (₹)",approved);if(b===null)return;const c=prompt("Disbursement Amount (₹)",disbursed);if(c===null)return;const vals=[a,b,c].map(Number);if(vals.some(x=>!Number.isFinite(x)||x<0)){toast("Enter valid non-negative amounts.");return}const {error}=await db.from("leads").update({login_amount:vals[0],approved_amount:vals[1],disbursed_amount:vals[2]}).eq("id",id);if(error){toast(error.message);return}toast("Lead amounts updated.");await renderLeads()}
-async function signedFile(path){if(!path)return null;const {data,error}=await db.storage.from(BUCKET).createSignedUrl(path,300);if(error)throw error;return data.signedUrl}
+}
+
+async function submitLead(e){
+e.preventDefault();
+const b=e.submitter;
+b.disabled=true;
+const f=new FormData(e.target);
+const row={
+partner_id:currentUser.id,
+customer_name:f.get("customer_name").trim(),
+phone:f.get("phone").trim(),
+product_type:f.get("product_type"),
+bank_name:f.get("bank_name").trim(),
+status:"New Lead",
+note:f.get("note").trim()
+};
+const {error}=await db.from("leads").insert(row);
+b.disabled=false;
+if(error){toast(error.message);return}
+toast("Lead submitted successfully.");
+await renderLeads();
+}
+
+async function updateLead(id,status){
+const {error}=await db.from("leads").update({status}).eq("id",id);
+if(error){toast(error.message);return}
+toast("Lead status updated.");
+await renderLeads();
+}
+
+async function editLeadAmounts(id,login,approved,disbursed){
+const a=prompt("Login Amount (₹)",login);
+if(a===null)return;
+const b=prompt("Approved Amount (₹)",approved);
+if(b===null)return;
+const c=prompt("Disbursement Amount (₹)",disbursed);
+if(c===null)return;
+const vals=[a,b,c].map(Number);
+if(vals.some(x=>!Number.isFinite(x)||x<0)){
+toast("Enter valid non-negative amounts.");
+return;
+}
+const {error}=await db.from("leads").update({
+login_amount:vals[0],
+approved_amount:vals[1],
+disbursed_amount:vals[2]
+}).eq("id",id);
+if(error){toast(error.message);return}
+toast("Lead amounts updated.");
+await renderLeads();
+}
+
+/* PARTNER KYC REVIEW */
+async function signedFile(path){
+if(!path)return null;
+const {data,error}=await db.storage.from(BUCKET).createSignedUrl(path,300);
+if(error)throw error;
+return data.signedUrl;
+}
+
 async function renderPartners(){
- setTitle("Partner & KYC Management","Review documents, verify bank details and approve partner accounts");$("content").innerHTML='<div class="empty">Loading partner applications…</div>';
- const [pr,dr]=await Promise.all([db.from("profiles").select("*").eq("role","partner").order("created_at",{ascending:false}),db.from("partner_private_details").select("*")]);
- if(pr.error||dr.error){$("content").innerHTML=`<div class="panel">${safe((pr.error||dr.error).message)}</div>`;return}
- cachedPartners=pr.data||[];const details=dr.data||[];
- $("content").innerHTML=`<div class="grid">${metric("Total Partners",cachedPartners.length,"♙","Applications")}${metric("Awaiting Approval",cachedPartners.filter(p=>p.approval_status!=="approved").length,"◷","Pending partners")}</div><div class="panel"><h3>Partner Directory & KYC</h3><div class="panel-desc">Only Admin can view PAN, address and bank documents.</div><div class="table-wrap"><table><thead><tr><th>Partner</th><th>Type / Contact</th><th>Partner ID</th><th>KYC</th><th>Bank</th><th>Approval</th><th>Review</th></tr></thead><tbody>${cachedPartners.map(p=>{const d=details.find(x=>x.partner_id===p.id)||{};return `<tr><td><b>${safe(p.full_name||"Partner")}</b><br><span class="muted">${safe(p.id).slice(0,10)}…</span></td><td>${safe(d.partner_type||"-")}<br>${safe(p.phone||"-")}</td><td>${safe(p.partner_code||"Pending")}</td><td>${statusTag(d.kyc_status)}</td><td>${statusTag(d.bank_status)}</td><td>${statusTag(p.approval_status)}</td><td><button class="small-btn" onclick="reviewPartner('${p.id}')">Open review</button></td></tr>`}).join("")}</tbody></table></div></div>`;
+setTitle("Partner & KYC Management","Review documents, verify bank details and approve partner accounts");
+$("content").innerHTML='<div class="empty">Loading partner applications…</div>';
+
+const [pr,dr]=await Promise.all([
+db.from("profiles").select("*").eq("role","partner").order("created_at",{ascending:false}),
+db.from("partner_private_details").select("*")
+]);
+
+if(pr.error||dr.error){
+$("content").innerHTML=`<div class="panel">${safe((pr.error||dr.error).message)}</div>`;
+return;
 }
+
+cachedPartners=pr.data||[];
+const details=dr.data||[];
+
+$("content").innerHTML=`
+<div class="grid">
+${metric("Total Partners",cachedPartners.length,"♙","Applications")}
+${metric("Awaiting Approval",cachedPartners.filter(p=>p.approval_status!=="approved").length,"◷","Pending partners")}
+</div>
+<div class="panel">
+<h3>Partner Directory & KYC</h3>
+<div class="panel-desc">Only Admin can view PAN, address and bank documents.</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Partner</th><th>Type / Contact</th><th>Partner ID</th><th>KYC</th><th>Bank</th><th>Approval</th><th>Review</th></tr></thead>
+<tbody>${cachedPartners.map(p=>{
+const d=details.find(x=>x.partner_id===p.id)||{};
+return `<tr>
+<td><b>${safe(p.full_name||"Partner")}</b><br><span class="muted">${safe(p.id).slice(0,10)}…</span></td>
+<td>${safe(d.partner_type||"-")}<br>${safe(p.phone||"-")}</td>
+<td>${safe(p.partner_code||"Pending")}</td>
+<td>${statusTag(d.kyc_status)}</td>
+<td>${statusTag(d.bank_status)}</td>
+<td>${statusTag(p.approval_status)}</td>
+<td><button class="small-btn" onclick="reviewPartner('${p.id}')">Open review</button></td>
+</tr>`;
+}).join("")}</tbody></table></div></div>`;
+}
+
 async function reviewPartner(id){
- const p=cachedPartners.find(x=>x.id===id);const {data:d,error}=await db.from("partner_private_details").select("*").eq("partner_id",id).maybeSingle();if(error){toast(error.message);return}if(!d){toast("Private KYC record not found.");return}
- try{const [pan,address,cheque]=await Promise.all([signedFile(d.pan_document_path),signedFile(d.address_document_path),signedFile(d.cancelled_cheque_path)]);
- $("content").innerHTML=`<div class="panel"><div class="panel-head"><div><h3>${safe(p?.full_name||"Partner")} · ${safe(d.partner_type)}</h3><div class="panel-desc">${safe(p?.phone||"")} · ${safe(p?.id||"")}</div></div><button class="secondary" onclick="renderPartners()">← Back</button></div>
- <div class="cards-list"><div class="info-card"><h4>KYC / Address</h4><p>PAN: <b>${safe(d.pan_number)}</b></p><p>GST: ${safe(d.gst_number||"-")}</p><p>Address: ${safe(d.address)}</p><p>PAN document: ${pan?`<a href="${pan}" target="_blank" rel="noopener">Open document</a>`:"Not uploaded"}</p><p>Address proof: ${address?`<a href="${address}" target="_blank" rel="noopener">Open document</a>`:"Not uploaded"}</p><p>Agreement: ${d.agreement_accepted?"Accepted":"Not accepted"} · ${date(d.agreement_accepted_at)}</p><p>Version: ${safe(d.agreement_version)}</p><div class="field"><label>KYC status</label><select id="kycStatus"><option ${d.kyc_status==="Pending"?"selected":""}>Pending</option><option ${d.kyc_status==="Verified"?"selected":""}>Verified</option><option ${d.kyc_status==="Rejected"?"selected":""}>Rejected</option></select></div></div>
- <div class="info-card"><h4>Bank Verification</h4><p>Holder: ${safe(d.account_holder_name)}</p><p>Bank: ${safe(d.bank_name)}</p><p>Account: ${safe(d.account_number)}</p><p>IFSC: ${safe(d.ifsc_code)}</p><p>Cancelled cheque / passbook: ${cheque?`<a href="${cheque}" target="_blank" rel="noopener">Open document</a>`:"Not uploaded"}</p><div class="field"><label>Bank status</label><select id="bankStatus"><option ${d.bank_status==="Pending"?"selected":""}>Pending</option><option ${d.bank_status==="Verified"?"selected":""}>Verified</option><option ${d.bank_status==="Rejected"?"selected":""}>Rejected</option></select></div><div class="field"><label>Admin remarks</label><textarea id="adminRemarks" rows="3">${safe(d.admin_remarks||"")}</textarea></div></div></div>
- <div class="actions"><button class="gold-btn" onclick="savePartnerReview('${id}')">Save verification</button><button class="primary" onclick="approvePartner('${id}')">Approve & Activate Partner</button></div><p class="hint">Approval is allowed only after KYC and bank are both Verified. Partner ID is assigned by the database trigger.</p></div>`;
- }catch(e){toast("Document access error: "+e.message)}
+const p=cachedPartners.find(x=>x.id===id);
+const {data:d,error}=await db.from("partner_private_details").select("*").eq("partner_id",id).maybeSingle();
+if(error){toast(error.message);return}
+if(!d){toast("Private KYC record not found.");return}
+
+try{
+const [pan,address,cheque]=await Promise.all([
+signedFile(d.pan_document_path),
+signedFile(d.address_document_path),
+signedFile(d.cancelled_cheque_path)
+]);
+
+$("content").innerHTML=`
+<div class="panel">
+<div class="panel-head">
+<div><h3>${safe(p?.full_name||"Partner")} · ${safe(d.partner_type)}</h3><div class="panel-desc">${safe(p?.phone||"")} · ${safe(p?.id||"")}</div></div>
+<button class="secondary" onclick="renderPartners()">← Back</button>
+</div>
+
+<div class="cards-list">
+<div class="info-card">
+<h4>KYC / Address</h4>
+<p>PAN: <b>${safe(d.pan_number)}</b></p>
+<p>GST: ${safe(d.gst_number||"-")}</p>
+<p>Address: ${safe(d.address)}</p>
+<p>PAN document: ${pan?`<a href="${pan}" target="_blank" rel="noopener">Open document</a>`:"Not uploaded"}</p>
+<p>Address proof: ${address?`<a href="${address}" target="_blank" rel="noopener">Open document</a>`:"Not uploaded"}</p>
+<p>Agreement: ${d.agreement_accepted?"Accepted":"Not accepted"} · ${date(d.agreement_accepted_at)}</p>
+<p>Version: ${safe(d.agreement_version)}</p>
+<div class="field"><label>KYC status</label>
+<select id="kycStatus">
+<option ${d.kyc_status==="Pending"?"selected":""}>Pending</option>
+<option ${d.kyc_status==="Verified"?"selected":""}>Verified</option>
+<option ${d.kyc_status==="Rejected"?"selected":""}>Rejected</option>
+</select></div>
+</div>
+
+<div class="info-card">
+<h4>Bank Verification</h4>
+<p>Holder: ${safe(d.account_holder_name)}</p>
+<p>Bank: ${safe(d.bank_name)}</p>
+<p>Account: ${safe(d.account_number)}</p>
+<p>IFSC: ${safe(d.ifsc_code)}</p>
+<p>Cancelled cheque / passbook: ${cheque?`<a href="${cheque}" target="_blank" rel="noopener">Open document</a>`:"Not uploaded"}</p>
+<div class="field"><label>Bank status</label>
+<select id="bankStatus">
+<option ${d.bank_status==="Pending"?"selected":""}>Pending</option>
+<option ${d.bank_status==="Verified"?"selected":""}>Verified</option>
+<option ${d.bank_status==="Rejected"?"selected":""}>Rejected</option>
+</select></div>
+<div class="field"><label>Admin remarks</label><textarea id="adminRemarks" rows="3">${safe(d.admin_remarks||"")}</textarea></div>
+</div>
+</div>
+
+<div class="actions">
+<button class="gold-btn" onclick="savePartnerReview('${id}')">Save verification</button>
+<button class="primary" onclick="approvePartner('${id}')">Approve & Activate Partner</button>
+</div>
+<p class="hint">Approval is allowed only after KYC and bank are both Verified. Partner ID is assigned by the database trigger.</p>
+</div>`;
+}catch(e){
+toast("Document access error: "+e.message);
 }
-async function savePartnerReview(id){const {error}=await db.from("partner_private_details").update({kyc_status:$("kycStatus").value,bank_status:$("bankStatus").value,admin_remarks:$("adminRemarks").value.trim(),updated_at:new Date().toISOString()}).eq("partner_id",id);if(error){toast(error.message);return}toast("Verification details saved.");await renderPartners()}
-async function approvePartner(id){const {data:d,error:de}=await db.from("partner_private_details").select("kyc_status,bank_status").eq("partner_id",id).maybeSingle();if(de){toast(de.message);return}if(!d||d.kyc_status!=="Verified"||d.bank_status!=="Verified"){toast("First verify both KYC and bank details.");return}const {error}=await db.from("profiles").update({approval_status:"approved"}).eq("id",id);if(error){toast(error.message);return}toast("Partner approved. Partner ID assigned.");await renderPartners()}
+}
+
+async function savePartnerReview(id){
+const {error}=await db.from("partner_private_details").update({
+kyc_status:$("kycStatus").value,
+bank_status:$("bankStatus").value,
+admin_remarks:$("adminRemarks").value.trim(),
+updated_at:new Date().toISOString()
+}).eq("partner_id",id);
+if(error){toast(error.message);return}
+toast("Verification details saved.");
+await renderPartners();
+}
+
+async function approvePartner(id){
+const {data:d,error:de}=await db.from("partner_private_details")
+.select("kyc_status,bank_status").eq("partner_id",id).maybeSingle();
+
+if(de){toast(de.message);return}
+if(!d||d.kyc_status!=="Verified"||d.bank_status!=="Verified"){
+toast("First verify both KYC and bank details.");
+return;
+}
+
+const {error}=await db.from("profiles").update({approval_status:"approved"}).eq("id",id);
+if(error){toast(error.message);return}
+toast("Partner approved. Partner ID assigned.");
+await renderPartners();
+}
+
+/* CASE CHARGES */
 async function renderCharges(){
- setTitle(isAdmin?"Partner Case Charges":"My Case Charges",isAdmin?"Assign case-specific charges and track payment":"Review charges assigned to your cases; accept or decline");
- if(isAdmin){
-  const [cr,lr,pr]=await Promise.all([db.from("partner_case_charges").select("*").order("created_at",{ascending:false}),db.from("leads").select("*"),db.from("profiles").select("*").eq("role","partner")]);
-  if(cr.error||lr.error||pr.error){$("content").innerHTML=`<div class="panel">${safe((cr.error||lr.error||pr.error).message)}</div>`;return}
-  const charges=cr.data||[],leads=lr.data||[],partners=pr.data||[],ids=charges.map(x=>x.id);let responses=[];
-  if(ids.length){const rr=await db.from("partner_case_charge_responses").select("*").in("charge_id",ids);if(rr.error){toast(rr.error.message)}else responses=rr.data||[]}
-  $("content").innerHTML=`<div class="panel"><h3>Create Case Charge</h3><div class="panel-desc">Charge is separate from partner payout and company income. Partner acceptance is recorded separately.</div><form id="chargeForm"><div class="cards-list"><div class="field"><label>Partner *</label><select name="partner_id" required><option value="">Select partner</option>${partners.filter(p=>p.approval_status==="approved").map(p=>`<option value="${p.id}">${safe(p.full_name)} · ${safe(p.partner_code||"")}</option>`).join("")}</select></div><div class="field"><label>Lead (optional)</label><select name="lead_id"><option value="">No linked lead</option>${leads.map(l=>`<option value="${l.id}">${safe(l.customer_name)} · ${safe(l.phone)}</option>`).join("")}</select></div><div class="field"><label>Charge amount ₹ *</label><input name="amount" type="number" min="0.01" step="0.01" required></div><div class="field"><label>Due date</label><input name="due_date" type="date"></div></div><div class="field"><label>Reason / service description *</label><textarea name="reason" required rows="2"></textarea></div><button class="gold-btn">＋ Assign Charge</button></form></div>
-  <div class="panel"><h3>All Case Charges</h3><div class="table-wrap"><table><thead><tr><th>Partner</th><th>Lead</th><th>Reason</th><th>Amount</th><th>Acceptance</th><th>Payment</th><th>Action</th></tr></thead><tbody>${charges.map(c=>{const p=partners.find(x=>x.id===c.partner_id),l=leads.find(x=>x.id===c.lead_id),r=responses.find(x=>x.charge_id===c.id);return `<tr><td>${safe(p?.full_name||c.partner_id.slice(0,8))}</td><td>${safe(l?.customer_name||"-")}</td><td>${safe(c.reason||"-")}<br><span class="muted">Due: ${date(c.due_date)}</span></td><td><b>${money(c.amount)}</b></td><td>${statusTag(r?.decision||"Pending")}</td><td>${statusTag(c.payment_status)}</td><td><button class="small-btn" onclick="toggleChargePayment('${c.id}','${c.payment_status==="Received"?"Pending":"Received"}')">${c.payment_status==="Received"?"Mark Pending":"Mark Received"}</button></td></tr>`}).join("")}</tbody></table></div></div>`;
-  $("chargeForm").addEventListener("submit",createCharge);
- }else{
-  const {data:charges,error}=await db.from("partner_case_charges").select("*").eq("partner_id",currentUser.id).order("created_at",{ascending:false});if(error){$("content").innerHTML=`<div class="panel">${safe(error.message)}</div>`;return}
-  const ids=(charges||[]).map(c=>c.id);let responses=[];if(ids.length){const rr=await db.from("partner_case_charge_responses").select("*").in("charge_id",ids);if(rr.error)throw rr.error;responses=rr.data||[]}
-  const leads=await getMyLeads();
-  $("content").innerHTML=`<div class="panel"><h3>My Assigned Charges</h3><div class="panel-desc">No registration, joining, monthly or yearly fee. Only case-specific charges shown here.</div>${charges?.length?`<div class="cards-list">${charges.map(c=>{const r=responses.find(x=>x.charge_id===c.id),l=leads.find(x=>x.id===c.lead_id);return `<div class="info-card"><span class="role-chip">CASE CHARGE</span><h4 style="margin-top:10px">${safe(l?.customer_name||"Case charge")}</h4><p>${safe(c.reason||"Service charge")}</p><div class="payout-amount">${money(c.amount)}</div><p>Due date: ${date(c.due_date)}</p><p>Acceptance: ${statusTag(r?.decision||"Pending")}</p><p>Payment: ${statusTag(c.payment_status)}</p>${!r?`<div class="actions"><button class="gold-btn" onclick="respondCharge('${c.id}','Accepted')">Accept charge</button><button class="danger" onclick="respondCharge('${c.id}','Declined')">Decline</button></div>`:""}</div>`}).join("")}</div>`:'<div class="empty">No case charges assigned to you yet.</div>'}</div>`;
- }
+setTitle(isAdmin?"Partner Case Charges":"My Case Charges",
+isAdmin?"Assign case-specific charges and track payment":"Review charges assigned to your cases; accept or decline");
+
+if(isAdmin){
+const [cr,lr,pr]=await Promise.all([
+db.from("partner_case_charges").select("*").order("created_at",{ascending:false}),
+db.from("leads").select("*"),
+db.from("profiles").select("*").eq("role","partner")
+]);
+
+if(cr.error||lr.error||pr.error){
+$("content").innerHTML=`<div class="panel">${safe((cr.error||lr.error||pr.error).message)}</div>`;
+return;
 }
-async function createCharge(e){e.preventDefault();const f=new FormData(e.target);const row={partner_id:f.get("partner_id"),lead_id:f.get("lead_id")||null,amount:Number(f.get("amount")),reason:f.get("reason").trim(),due_date:f.get("due_date")||null,created_by:currentUser.id};if(!(row.amount>0)){toast("Enter a valid charge amount.");return}const {error}=await db.from("partner_case_charges").insert(row);if(error){toast(error.message);return}toast("Case charge assigned.");await renderCharges()}
-async function respondCharge(id,decision){if(!confirm(`${decision} this case charge?`))return;const {error}=await db.from("partner_case_charge_responses").insert({charge_id:id,partner_id:currentUser.id,decision});if(error){toast(error.message);return}toast(`Charge ${decision.toLowerCase()}.`);await renderCharges()}
-async function toggleChargePayment(id,status){const {error}=await db.from("partner_case_charges").update({payment_status:status,updated_at:new Date().toISOString()}).eq("id",id);if(error){toast(error.message);return}toast("Charge payment status updated.");await renderCharges()}
+
+const charges=cr.data||[];
+const leads=lr.data||[];
+const partners=pr.data||[];
+const ids=charges.map(x=>x.id);
+let responses=[];
+
+if(ids.length){
+const rr=await db.from("partner_case_charge_responses").select("*").in("charge_id",ids);
+if(rr.error)toast(rr.error.message);
+else responses=rr.data||[];
+}
+
+$("content").innerHTML=`
+<div class="panel">
+<h3>Create Case Charge</h3>
+<div class="panel-desc">Charge is separate from partner payout and company income. Partner acceptance is recorded separately.</div>
+<form id="chargeForm">
+<div class="cards-list">
+<div class="field"><label>Partner *</label>
+<select name="partner_id" required>
+<option value="">Select partner</option>
+${partners.filter(p=>p.approval_status==="approved").map(p=>`<option value="${p.id}">${safe(p.full_name)} · ${safe(p.partner_code||"")}</option>`).join("")}
+</select></div>
+<div class="field"><label>Lead (optional)</label>
+<select name="lead_id"><option value="">No linked lead</option>
+${leads.map(l=>`<option value="${l.id}">${safe(l.customer_name)} · ${safe(l.phone)}</option>`).join("")}
+</select></div>
+<div class="field"><label>Charge amount ₹ *</label><input name="amount" type="number" min="0.01" step="0.01" required></div>
+<div class="field"><label>Due date</label><input name="due_date" type="date"></div>
+</div>
+<div class="field"><label>Reason / service description *</label><textarea name="reason" required rows="2"></textarea></div>
+<button class="gold-btn">＋ Assign Charge</button>
+</form></div>
+
+<div class="panel">
+<h3>All Case Charges</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Partner</th><th>Lead</th><th>Reason</th><th>Amount</th><th>Acceptance</th><th>Payment</th><th>Action</th></tr></thead>
+<tbody>${charges.map(c=>{
+const p=partners.find(x=>x.id===c.partner_id);
+const l=leads.find(x=>x.id===c.lead_id);
+const r=responses.find(x=>x.charge_id===c.id);
+return `<tr>
+<td>${safe(p?.full_name||c.partner_id.slice(0,8))}</td>
+<td>${safe(l?.customer_name||"-")}</td>
+<td>${safe(c.reason||"-")}<br><span class="muted">Due: ${date(c.due_date)}</span></td>
+<td><b>${money(c.amount)}</b></td>
+<td>${statusTag(r?.decision||"Pending")}</td>
+<td>${statusTag(c.payment_status)}</td>
+<td><button class="small-btn" onclick="toggleChargePayment('${c.id}','${c.payment_status==="Received"?"Pending":"Received"}')">${c.payment_status==="Received"?"Mark Pending":"Mark Received"}</button></td>
+</tr>`;
+}).join("")}</tbody></table></div></div>`;
+
+$("chargeForm").addEventListener("submit",createCharge);
+
+}else{
+const {data:charges,error}=await db.from("partner_case_charges")
+.select("*").eq("partner_id",currentUser.id).order("created_at",{ascending:false});
+
+if(error){
+$("content").innerHTML=`<div class="panel">${safe(error.message)}</div>`;
+return;
+}
+
+const ids=(charges||[]).map(c=>c.id);
+let responses=[];
+
+if(ids.length){
+const rr=await db.from("partner_case_charge_responses").select("*").in("charge_id",ids);
+if(rr.error)throw rr.error;
+responses=rr.data||[];
+}
+
+const leads=await getMyLeads();
+
+$("content").innerHTML=`
+<div class="panel">
+<h3>My Assigned Charges</h3>
+<div class="panel-desc">No registration, joining, monthly or yearly fee. Only case-specific charges shown here.</div>
+${charges?.length?`<div class="cards-list">
+${charges.map(c=>{
+const r=responses.find(x=>x.charge_id===c.id);
+const l=leads.find(x=>x.id===c.lead_id);
+return `<div class="info-card">
+<span class="role-chip">CASE CHARGE</span>
+<h4 style="margin-top:10px">${safe(l?.customer_name||"Case charge")}</h4>
+<p>${safe(c.reason||"Service charge")}</p>
+<div class="payout-amount">${money(c.amount)}</div>
+<p>Due date: ${date(c.due_date)}</p>
+<p>Acceptance: ${statusTag(r?.decision||"Pending")}</p>
+<p>Payment: ${statusTag(c.payment_status)}</p>
+${!r?`<div class="actions">
+<button class="gold-btn" onclick="respondCharge('${c.id}','Accepted')">Accept charge</button>
+<button class="danger" onclick="respondCharge('${c.id}','Declined')">Decline</button>
+</div>`:""}
+</div>`;
+}).join("")}</div>`:'<div class="empty">No case charges assigned to you yet.</div>'}
+</div>`;
+}
+}
+
+async function createCharge(e){
+e.preventDefault();
+const f=new FormData(e.target);
+const row={
+partner_id:f.get("partner_id"),
+lead_id:f.get("lead_id")||null,
+amount:Number(f.get("amount")),
+reason:f.get("reason").trim(),
+due_date:f.get("due_date")||null,
+created_by:currentUser.id
+};
+if(!(row.amount>0)){toast("Enter a valid charge amount.");return}
+const {error}=await db.from("partner_case_charges").insert(row);
+if(error){toast(error.message);return}
+toast("Case charge assigned.");
+await renderCharges();
+}
+
+async function respondCharge(id,decision){
+if(!confirm(`${decision} this case charge?`))return;
+const {error}=await db.from("partner_case_charge_responses").insert({
+charge_id:id,partner_id:currentUser.id,decision
+});
+if(error){toast(error.message);return}
+toast(`Charge ${decision.toLowerCase()}.`);
+await renderCharges();
+}
+
+async function toggleChargePayment(id,status){
+const {error}=await db.from("partner_case_charges").update({
+payment_status:status,updated_at:new Date().toISOString()
+}).eq("id",id);
+if(error){toast(error.message);return}
+toast("Charge payment status updated.");
+await renderCharges();
+}
+
+/* COMPANY INCOME */
 async function renderIncome(){
- setTitle("Company Income","Track money received or pending from Broker, DST and Consultancy");
- const {data,error}=await db.from("company_income").select("*").order("created_at",{ascending:false});if(error){$("content").innerHTML=`<div class="panel">${safe(error.message)}</div>`;return}
- const rows=data||[],received=rows.filter(x=>x.payment_status==="Received").reduce((s,x)=>s+Number(x.amount),0),pending=rows.filter(x=>x.payment_status==="Pending").reduce((s,x)=>s+Number(x.amount),0);
- $("content").innerHTML=`<div class="grid">${metric("Received Income",money(received),"₹","Company collections")}${metric("Pending Income",money(pending),"◷","Awaiting collection")}${metric("Broker",money(rows.filter(x=>x.source_type==="Broker"&&x.payment_status==="Received").reduce((s,x)=>s+Number(x.amount),0)),"B","Received")}${metric("DST / Consultancy",money(rows.filter(x=>["DST","Consultancy"].includes(x.source_type)&&x.payment_status==="Received").reduce((s,x)=>s+Number(x.amount),0)),"◈","Received")}</div>
- <div class="panel"><h3>Add Company Income</h3><div class="panel-desc">This accounting is independent of partner payout and case charges.</div><form id="incomeForm"><div class="cards-list"><div class="field"><label>Source type *</label><select name="source_type" required><option>Broker</option><option>DST</option><option>Consultancy</option></select></div><div class="field"><label>Payer name *</label><input name="payer_name" required></div><div class="field"><label>Amount ₹ *</label><input name="amount" type="number" min="0.01" step="0.01" required></div><div class="field"><label>Payment status *</label><select name="payment_status"><option>Pending</option><option>Received</option></select></div><div class="field"><label>Payment date</label><input name="payment_date" type="date"></div><div class="field"><label>Linked lead (optional)</label><select name="lead_id"><option value="">No linked lead</option>${cachedLeads.map(l=>`<option value="${l.id}">${safe(l.customer_name)} · ${safe(l.phone)}</option>`).join("")}</select></div></div><div class="field"><label>Notes</label><textarea name="notes" rows="2"></textarea></div><button class="gold-btn">＋ Save Company Income</button></form></div>
- <div class="panel"><h3>Company Income Ledger</h3><div class="table-wrap"><table><thead><tr><th>Date</th><th>Source</th><th>Payer</th><th>Amount</th><th>Status</th><th>Notes</th><th>Action</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${date(r.payment_date||r.created_at)}</td><td>${safe(r.source_type)}</td><td>${safe(r.payer_name)}</td><td><b>${money(r.amount)}</b></td><td>${statusTag(r.payment_status)}</td><td>${safe(r.notes||"-")}</td><td><button class="small-btn" onclick="toggleIncome('${r.id}','${r.payment_status==="Received"?"Pending":"Received"}')">Mark ${r.payment_status==="Received"?"Pending":"Received"}</button></td></tr>`).join("")}</tbody></table></div></div>`;
- $("incomeForm").addEventListener("submit",createIncome);
+setTitle("Company Income","Track money received or pending from Broker, DST and Consultancy");
+
+const {data,error}=await db.from("company_income").select("*").order("created_at",{ascending:false});
+if(error){$("content").innerHTML=`<div class="panel">${safe(error.message)}</div>`;return}
+
+const rows=data||[];
+const received=rows.filter(x=>x.payment_status==="Received").reduce((s,x)=>s+Number(x.amount),0);
+const pending=rows.filter(x=>x.payment_status==="Pending").reduce((s,x)=>s+Number(x.amount),0);
+
+$("content").innerHTML=`
+<div class="grid">
+${metric("Received Income",money(received),"₹","Company collections")}
+${metric("Pending Income",money(pending),"◷","Awaiting collection")}
+${metric("Broker",money(rows.filter(x=>x.source_type==="Broker"&&x.payment_status==="Received").reduce((s,x)=>s+Number(x.amount),0)),"B","Received")}
+${metric("DST / Consultancy",money(rows.filter(x=>["DST","Consultancy"].includes(x.source_type)&&x.payment_status==="Received").reduce((s,x)=>s+Number(x.amount),0)),"◈","Received")}
+</div>
+
+<div class="panel">
+<h3>Add Company Income</h3>
+<div class="panel-desc">This accounting is independent of partner payout and case charges.</div>
+<form id="incomeForm">
+<div class="cards-list">
+<div class="field"><label>Source type *</label><select name="source_type" required><option>Broker</option><option>DST</option><option>Consultancy</option></select></div>
+<div class="field"><label>Payer name *</label><input name="payer_name" required></div>
+<div class="field"><label>Amount ₹ *</label><input name="amount" type="number" min="0.01" step="0.01" required></div>
+<div class="field"><label>Payment status *</label><select name="payment_status"><option>Pending</option><option>Received</option></select></div>
+<div class="field"><label>Payment date</label><input name="payment_date" type="date"></div>
+<div class="field"><label>Linked lead (optional)</label><select name="lead_id"><option value="">No linked lead</option>${cachedLeads.map(l=>`<option value="${l.id}">${safe(l.customer_name)} · ${safe(l.phone)}</option>`).join("")}</select></div>
+</div>
+<div class="field"><label>Notes</label><textarea name="notes" rows="2"></textarea></div>
+<button class="gold-btn">＋ Save Company Income</button>
+</form></div>
+
+<div class="panel">
+<h3>Company Income Ledger</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Date</th><th>Source</th><th>Payer</th><th>Amount</th><th>Status</th><th>Notes</th><th>Action</th></tr></thead>
+<tbody>${rows.map(r=>`<tr>
+<td>${date(r.payment_date||r.created_at)}</td>
+<td>${safe(r.source_type)}</td><td>${safe(r.payer_name)}</td>
+<td><b>${money(r.amount)}</b></td><td>${statusTag(r.payment_status)}</td>
+<td>${safe(r.notes||"-")}</td>
+<td><button class="small-btn" onclick="toggleIncome('${r.id}','${r.payment_status==="Received"?"Pending":"Received"}')">Mark ${r.payment_status==="Received"?"Pending":"Received"}</button></td>
+</tr>`).join("")}</tbody></table></div></div>`;
+
+$("incomeForm").addEventListener("submit",createIncome);
 }
-async function createIncome(e){e.preventDefault();const f=new FormData(e.target);const row={source_type:f.get("source_type"),payer_name:f.get("payer_name").trim(),amount:Number(f.get("amount")),payment_status:f.get("payment_status"),payment_date:f.get("payment_date")||null,lead_id:f.get("lead_id")||null,notes:f.get("notes").trim()||null,created_by:currentUser.id};if(!(row.amount>0)){toast("Enter a valid amount.");return}const {error}=await db.from("company_income").insert(row);if(error){toast(error.message);return}toast("Company income saved.");await renderIncome()}
-async function toggleIncome(id,status){const {error}=await db.from("company_income").update({payment_status:status}).eq("id",id);if(error){toast(error.message);return}toast("Income status updated.");await renderIncome()}
-async function renderOffers(){setTitle("Bank & NBFC Offers","Admin publishes active lending products");const {data,error}=await db.from("offers").select("*").eq("active",true).order("created_at",{ascending:false});if(error){$("content").innerHTML=`<div class="panel">${safe(error.message)}</div>`;return}const rows=data||[];$("content").innerHTML=(isAdmin?`<div class="panel"><h3>Publish New Offer</h3><form id="offerForm"><div class="cards-list"><div class="field"><label>Offer title *</label><input name="title" required></div><div class="field"><label>Bank / NBFC *</label><input name="lender" required></div><div class="field"><label>Product type</label><input name="product_type"></div></div><div class="field"><label>Offer details</label><textarea name="details" rows="3"></textarea></div><button class="gold-btn">＋ Publish Offer</button></form></div>`:"")+`<div class="panel"><h3>Available Lender Offers</h3>${rows.length?`<div class="cards-list">${rows.map(o=>`<div class="info-card"><span class="role-chip">LENDER OFFER</span><h4 style="margin-top:12px">${safe(o.title)}</h4><p><b>${safe(o.lender)}</b> · ${safe(o.product_type||"Finance")}</p><p>${safe(o.details||"Contact Admin for details.")}</p>${isAdmin?`<button class="danger" onclick="deactivateOffer('${o.id}')">Deactivate</button>`:""}</div>`).join("")}</div>`:'<div class="empty">No active offers published yet.</div>'}</div>`;if(isAdmin)$("offerForm").addEventListener("submit",publishOffer)}
-async function publishOffer(e){e.preventDefault();const f=new FormData(e.target);const {error}=await db.from("offers").insert({title:f.get("title").trim(),lender:f.get("lender").trim(),product_type:f.get("product_type").trim(),details:f.get("details").trim(),active:true});if(error){toast(error.message);return}toast("Offer published.");await renderOffers()}
-async function deactivateOffer(id){if(!confirm("Deactivate this offer?"))return;const {error}=await db.from("offers").update({active:false}).eq("id",id);if(error){toast(error.message);return}await renderOffers()}
-async function renderAnnouncements(){setTitle("Company Announcements","Official company communication");const {data,error}=await db.from("announcements").select("*").order("created_at",{ascending:false});if(error){$("content").innerHTML=`<div class="panel">${safe(error.message)}</div>`;return}const rows=(data||[]).filter(a=>isAdmin||a.published);$("content").innerHTML=(isAdmin?`<div class="panel"><h3>Publish Announcement</h3><form id="announcementForm"><div class="field"><label>Title *</label><input name="title" required></div><div class="field"><label>Message *</label><textarea name="body" required rows="3"></textarea></div><button class="gold-btn">Publish Announcement</button></form></div>`:"")+`<div class="panel"><h3>${isAdmin?"Announcement History":"Latest Updates"}</h3>${rows.length?`<div class="cards-list">${rows.map(a=>`<div class="info-card"><h4>${safe(a.title)}</h4><p>${safe(a.body)}</p><div class="muted">${date(a.created_at)} ${isAdmin?statusTag(a.published?"Published":"Draft"):""}</div>${isAdmin?`<button class="small-btn" onclick="toggleAnnouncement('${a.id}',${!a.published})">${a.published?"Unpublish":"Publish"}</button>`:""}</div>`).join("")}</div>`:'<div class="empty">No announcements available.</div>'}</div>`;if(isAdmin)$("announcementForm").addEventListener("submit",publishAnnouncement)}
-async function publishAnnouncement(e){e.preventDefault();const f=new FormData(e.target);const {error}=await db.from("announcements").insert({title:f.get("title").trim(),body:f.get("body").trim(),published:true});if(error){toast(error.message);return}toast("Announcement published.");await renderAnnouncements()}
-async function toggleAnnouncement(id,published){const {error}=await db.from("announcements").update({published}).eq("id",id);if(error){toast(error.message);return}await renderAnnouncements()}
+
+async function createIncome(e){
+e.preventDefault();
+const f=new FormData(e.target);
+const row={
+source_type:f.get("source_type"),
+payer_name:f.get("payer_name").trim(),
+amount:Number(f.get("amount")),
+payment_status:f.get("payment_status"),
+payment_date:f.get("payment_date")||null,
+lead_id:f.get("lead_id")||null,
+notes:f.get("notes").trim()||null,
+created_by:currentUser.id
+};
+if(!(row.amount>0)){toast("Enter a valid amount.");return}
+const {error}=await db.from("company_income").insert(row);
+if(error){toast(error.message);return}
+toast("Company income saved.");
+await renderIncome();
+}
+
+async function toggleIncome(id,status){
+const {error}=await db.from("company_income").update({payment_status:status}).eq("id",id);
+if(error){toast(error.message);return}
+toast("Income status updated.");
+await renderIncome();
+}
+
+/* BANK OFFERS */
+async function renderOffers(){
+setTitle("Bank & NBFC Offers","Admin publishes active lending products");
+const {data,error}=await db.from("offers").select("*").eq("active",true).order("created_at",{ascending:false});
+if(error){$("content").innerHTML=`<div class="panel">${safe(error.message)}</div>`;return}
+
+const rows=data||[];
+
+$("content").innerHTML=(isAdmin?`
+<div class="panel">
+<h3>Publish New Offer</h3>
+<form id="offerForm">
+<div class="cards-list">
+<div class="field"><label>Offer title *</label><input name="title" required></div>
+<div class="field"><label>Bank / NBFC *</label><input name="lender" required></div>
+<div class="field"><label>Product type</label><input name="product_type"></div>
+</div>
+<div class="field"><label>Offer details</label><textarea name="details" rows="3"></textarea></div>
+<button class="gold-btn">＋ Publish Offer</button>
+</form></div>`:"")+
+`<div class="panel">
+<h3>Available Lender Offers</h3>
+${rows.length?`<div class="cards-list">${rows.map(o=>`
+<div class="info-card">
+<span class="role-chip">LENDER OFFER</span>
+<h4 style="margin-top:12px">${safe(o.title)}</h4>
+<p><b>${safe(o.lender)}</b> · ${safe(o.product_type||"Finance")}</p>
+<p>${safe(o.details||"Contact Admin for details.")}</p>
+${isAdmin?`<button class="danger" onclick="deactivateOffer('${o.id}')">Deactivate</button>`:""}
+</div>`).join("")}</div>`:'<div class="empty">No active offers published yet.</div>'}
+</div>`;
+
+if(isAdmin)$("offerForm").addEventListener("submit",publishOffer);
+}
+
+async function publishOffer(e){
+e.preventDefault();
+const f=new FormData(e.target);
+const {error}=await db.from("offers").insert({
+title:f.get("title").trim(),
+lender:f.get("lender").trim(),
+product_type:f.get("product_type").trim(),
+details:f.get("details").trim(),
+active:true
+});
+if(error){toast(error.message);return}
+toast("Offer published.");
+await renderOffers();
+}
+
+async function deactivateOffer(id){
+if(!confirm("Deactivate this offer?"))return;
+const {error}=await db.from("offers").update({active:false}).eq("id",id);
+if(error){toast(error.message);return}
+await renderOffers();
+}
+
+/* ANNOUNCEMENTS */
+async function renderAnnouncements(){
+setTitle("Company Announcements","Official company communication");
+const {data,error}=await db.from("announcements").select("*").order("created_at",{ascending:false});
+if(error){$("content").innerHTML=`<div class="panel">${safe(error.message)}</div>`;return}
+
+const rows=(data||[]).filter(a=>isAdmin||a.published);
+
+$("content").innerHTML=(isAdmin?`
+<div class="panel">
+<h3>Publish Announcement</h3>
+<form id="announcementForm">
+<div class="field"><label>Title *</label><input name="title" required></div>
+<div class="field"><label>Message *</label><textarea name="body" required rows="3"></textarea></div>
+<button class="gold-btn">Publish Announcement</button>
+</form></div>`:"")+
+`<div class="panel">
+<h3>${isAdmin?"Announcement History":"Latest Updates"}</h3>
+${rows.length?`<div class="cards-list">${rows.map(a=>`
+<div class="info-card">
+<h4>${safe(a.title)}</h4>
+<p>${safe(a.body)}</p>
+<div class="muted">${date(a.created_at)} ${isAdmin?statusTag(a.published?"Published":"Draft"):""}</div>
+${isAdmin?`<button class="small-btn" onclick="toggleAnnouncement('${a.id}',${!a.published})">${a.published?"Unpublish":"Publish"}</button>`:""}
+</div>`).join("")}</div>`:'<div class="empty">No announcements available.</div>'}
+</div>`;
+
+if(isAdmin)$("announcementForm").addEventListener("submit",publishAnnouncement);
+}
+
+async function publishAnnouncement(e){
+e.preventDefault();
+const f=new FormData(e.target);
+const {error}=await db.from("announcements").insert({
+title:f.get("title").trim(),
+body:f.get("body").trim(),
+published:true
+});
+if(error){toast(error.message);return}
+toast("Announcement published.");
+await renderAnnouncements();
+}
+
+async function toggleAnnouncement(id,published){
+const {error}=await db.from("announcements").update({published}).eq("id",id);
+if(error){toast(error.message);return}
+await renderAnnouncements();
+}
+
+/* PAYOUTS */
 async function renderPayouts(){
- setTitle(isAdmin?"Payout Management":"My Payouts",isAdmin?"Create and approve partner payout entries":"Your payable amount only; gross and share are private");
- try{
-  if(isAdmin){
-   const [po,pr,lr]=await Promise.all([db.from("payouts").select("*").order("created_at",{ascending:false}),db.from("profiles").select("*").eq("role","partner"),db.from("leads").select("*").order("created_at",{ascending:false})]);if(po.error||pr.error||lr.error)throw(po.error||pr.error||lr.error);cachedPayouts=po.data||[];cachedPartners=pr.data||[];cachedLeads=lr.data||[];
-   $("content").innerHTML=`<div class="grid">${metric("Payout Entries",cachedPayouts.length,"₹","All records")}${metric("Pending Approval",cachedPayouts.filter(p=>!p.approved).length,"◷","Awaiting approval")}${metric("Approved Payable",money(cachedPayouts.filter(p=>p.approved).reduce((s,p)=>s+Number(p.payable_amount||0),0)),"✓","Approved payout")}${metric("Gross Business",money(cachedPayouts.reduce((s,p)=>s+Number(p.gross_amount||0),0)),"◈","Admin only")}</div>
-   <div class="panel"><h3>Create Partner Payout</h3><div class="panel-desc">Partner sees payable amount only, never gross amount or share percentage.</div><form id="payoutForm"><div class="cards-list"><div class="field"><label>Partner *</label><select name="partner_id" required><option value="">Select partner</option>${cachedPartners.filter(p=>p.approval_status==="approved").map(p=>`<option value="${p.id}">${safe(p.full_name)} · ${safe(p.partner_code||"")}</option>`).join("")}</select></div><div class="field"><label>Lead *</label><select name="lead_id" required><option value="">Select lead</option>${cachedLeads.map(l=>`<option value="${l.id}" data-partner="${l.partner_id}">${safe(l.customer_name)} · ${safe(l.product_type||"Loan")}</option>`).join("")}</select></div><div class="field"><label>Gross Amount ₹ *</label><input name="gross_amount" type="number" min="1" step="0.01" required></div><div class="field"><label>Partner Share (%) *</label><input name="share_percent" type="number" min="0" max="100" step="0.01" required></div></div><button class="gold-btn">＋ Create Payout</button></form></div>
-   <div class="panel"><h3>All Payout Records</h3><div class="table-wrap"><table><thead><tr><th>Partner</th><th>Gross</th><th>Share %</th><th>Payable</th><th>Approval</th><th>Payment</th><th>Date</th><th>Action</th></tr></thead><tbody>${cachedPayouts.map(p=>{const partner=cachedPartners.find(x=>x.id===p.partner_id);return `<tr><td>${safe(partner?.full_name||p.partner_id.slice(0,8))}</td><td>${money(p.gross_amount)}</td><td>${Number(p.share_percent)}%</td><td><b>${money(p.payable_amount)}</b></td><td>${statusTag(p.approved?"Approved":"Pending")}</td><td>${statusTag(p.payment_status||"Pending")}</td><td>${date(p.created_at)}</td><td><div class="actions">${p.approved?statusTag("Approved"):`<button class="small-gold" onclick="approvePayout('${p.id}')">Approve</button>`}<button class="small-btn" onclick="togglePayoutPayment('${p.id}','${p.payment_status==="Received"?"Pending":"Received"}')">Mark ${p.payment_status==="Received"?"Pending":"Received"}</button></div></td></tr>`}).join("")}</tbody></table></div></div>`;
-   $("payoutForm").addEventListener("submit",createPayout);
-  }else{
-   const {data,error}=await db.from("payouts").select("id,lead_id,payable_amount,approved,created_at").eq("partner_id",currentUser.id).order("created_at",{ascending:false});if(error)throw error;cachedPayouts=data||[];const total=cachedPayouts.reduce((s,p)=>s+Number(p.payable_amount||0),0);
-   $("content").innerHTML=`<div class="payout-box" style="margin-bottom:16px"><div class="metric-label">TOTAL PAYABLE</div><div class="payout-amount">${money(total)}</div><div class="muted">Only your payable amount is displayed.</div></div><div class="panel"><h3>Payout History</h3>${cachedPayouts.length?`<div class="table-wrap"><table><thead><tr><th>Lead Reference</th><th>Payable Amount</th><th>Approval</th><th>Payment Status</th><th>Date</th></tr></thead><tbody>${cachedPayouts.map(p=>`<tr><td>${safe(String(p.lead_id).slice(0,12))}…</td><td><b>${money(p.payable_amount)}</b></td><td>${statusTag(p.approved?"Approved":"Pending")}</td><td>${statusTag(p.payment_status||"Pending")}</td><td>${date(p.created_at)}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">No payout records yet.</div>'}</div>`;
-  }
- }catch(e){$("content").innerHTML=`<div class="panel">Payout error: ${safe(e.message)}</div>`}
+setTitle(isAdmin?"Payout Management":"My Payouts",
+isAdmin?"Create and approve partner payout entries":"Your payable amount only; gross and share are private");
+
+try{
+if(isAdmin){
+const [po,pr,lr]=await Promise.all([
+db.from("payouts").select("*").order("created_at",{ascending:false}),
+db.from("profiles").select("*").eq("role","partner"),
+db.from("leads").select("*").order("created_at",{ascending:false})
+]);
+
+if(po.error||pr.error||lr.error)throw(po.error||pr.error||lr.error);
+
+cachedPayouts=po.data||[];
+cachedPartners=pr.data||[];
+cachedLeads=lr.data||[];
+
+$("content").innerHTML=`
+<div class="grid">
+${metric("Payout Entries",cachedPayouts.length,"₹","All records")}
+${metric("Pending Approval",cachedPayouts.filter(p=>!p.approved).length,"◷","Awaiting approval")}
+${metric("Approved Payable",money(cachedPayouts.filter(p=>p.approved).reduce((s,p)=>s+Number(p.payable_amount||0),0)),"✓","Approved payout")}
+${metric("Gross Business",money(cachedPayouts.reduce((s,p)=>s+Number(p.gross_amount||0),0)),"◈","Admin only")}
+</div>
+
+<div class="panel">
+<h3>Create Partner Payout</h3>
+<div class="panel-desc">Partner sees payable amount only, never gross amount or share percentage.</div>
+<form id="payoutForm">
+<div class="cards-list">
+<div class="field"><label>Partner *</label>
+<select name="partner_id" required><option value="">Select partner</option>
+${cachedPartners.filter(p=>p.approval_status==="approved").map(p=>`<option value="${p.id}">${safe(p.full_name)} · ${safe(p.partner_code||"")}</option>`).join("")}
+</select></div>
+<div class="field"><label>Lead *</label>
+<select name="lead_id" required><option value="">Select lead</option>
+${cachedLeads.map(l=>`<option value="${l.id}" data-partner="${l.partner_id}">${safe(l.customer_name)} · ${safe(l.product_type||"Loan")}</option>`).join("")}
+</select></div>
+<div class="field"><label>Gross Amount ₹ *</label><input name="gross_amount" type="number" min="1" step="0.01" required></div>
+<div class="field"><label>Partner Share (%) *</label><input name="share_percent" type="number" min="0" max="100" step="0.01" required></div>
+</div>
+<button class="gold-btn">＋ Create Payout</button>
+</form></div>
+
+<div class="panel">
+<h3>All Payout Records</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Partner</th><th>Gross</th><th>Share %</th><th>Payable</th><th>Approval</th><th>Payment</th><th>Date</th><th>Action</th></tr></thead>
+<tbody>${cachedPayouts.map(p=>{
+const partner=cachedPartners.find(x=>x.id===p.partner_id);
+return `<tr>
+<td>${safe(partner?.full_name||p.partner_id.slice(0,8))}</td>
+<td>${money(p.gross_amount)}</td>
+<td>${Number(p.share_percent)}%</td>
+<td><b>${money(p.payable_amount)}</b></td>
+<td>${statusTag(p.approved?"Approved":"Pending")}</td>
+<td>${statusTag(p.payment_status||"Pending")}</td>
+<td>${date(p.created_at)}</td>
+<td><div class="actions">
+${p.approved?statusTag("Approved"):`<button class="small-gold" onclick="approvePayout('${p.id}')">Approve</button>`}
+<button class="small-btn" onclick="togglePayoutPayment('${p.id}','${p.payment_status==="Received"?"Pending":"Received"}')">Mark ${p.payment_status==="Received"?"Pending":"Received"}</button>
+</div></td>
+</tr>`;
+}).join("")}</tbody></table></div></div>`;
+
+$("payoutForm").addEventListener("submit",createPayout);
+
+}else{
+const {data,error}=await db.from("payouts")
+.select("id,lead_id,payable_amount,approved,payment_status,created_at")
+.eq("partner_id",currentUser.id)
+.order("created_at",{ascending:false});
+
+if(error)throw error;
+
+cachedPayouts=data||[];
+const total=cachedPayouts.reduce((s,p)=>s+Number(p.payable_amount||0),0);
+
+$("content").innerHTML=`
+<div class="payout-box" style="margin-bottom:16px">
+<div class="metric-label">TOTAL PAYABLE</div>
+<div class="payout-amount">${money(total)}</div>
+<div class="muted">Only your payable amount is displayed.</div>
+</div>
+
+<div class="panel">
+<h3>Payout History</h3>
+${cachedPayouts.length?`<div class="table-wrap"><table>
+<thead><tr><th>Lead Reference</th><th>Payable Amount</th><th>Approval</th><th>Payment Status</th><th>Date</th></tr></thead>
+<tbody>${cachedPayouts.map(p=>`<tr>
+<td>${safe(String(p.lead_id).slice(0,12))}…</td>
+<td><b>${money(p.payable_amount)}</b></td>
+<td>${statusTag(p.approved?"Approved":"Pending")}</td>
+<td>${statusTag(p.payment_status||"Pending")}</td>
+<td>${date(p.created_at)}</td>
+</tr>`).join("")}</tbody></table></div>`:'<div class="empty">No payout records yet.</div>'}
+</div>`;
 }
-async function createPayout(e){e.preventDefault();const f=new FormData(e.target),gross=Number(f.get("gross_amount")),share=Number(f.get("share_percent"));if(gross<=0||share<0||share>100){toast("Enter valid amount and percentage.");return}const partnerId=f.get("partner_id"),leadId=f.get("lead_id");const lead=cachedLeads.find(l=>l.id===leadId);if(lead&&lead.partner_id!==partnerId){toast("Selected lead does not belong to selected partner.");return}const {error}=await db.from("payouts").insert({partner_id:partnerId,lead_id:leadId,gross_amount:gross,share_percent:share,payable_amount:Number((gross*share/100).toFixed(2)),approved:false});if(error){toast(error.message);return}toast("Payout created.");await renderPayouts()}
-async function approvePayout(id){const {error}=await db.from("payouts").update({approved:true}).eq("id",id);if(error){toast(error.message);return}toast("Payout approved.");await renderPayouts()}
-async function togglePayoutPayment(id,status){const {error}=await db.from("payouts").update({payment_status:status}).eq("id",id);if(error){toast(error.message);return}toast("Payout payment status updated.");await renderPayouts()}
-db.auth.onAuthStateChange((event)=>{if(event==="SIGNED_OUT"){$("authScreen").classList.remove("hidden");$("app").classList.add("hidden")}});
+}catch(e){
+$("content").innerHTML=`<div class="panel">Payout error: ${safe(e.message)}</div>`;
+}
+}
+
+async function createPayout(e){
+e.preventDefault();
+const f=new FormData(e.target);
+const gross=Number(f.get("gross_amount"));
+const share=Number(f.get("share_percent"));
+
+if(gross<=0||share<0||share>100){
+toast("Enter valid amount and percentage.");
+return;
+}
+
+const partnerId=f.get("partner_id");
+const leadId=f.get("lead_id");
+const lead=cachedLeads.find(l=>l.id===leadId);
+
+if(lead&&lead.partner_id!==partnerId){
+toast("Selected lead does not belong to selected partner.");
+return;
+}
+
+const {error}=await db.from("payouts").insert({
+partner_id:partnerId,
+lead_id:leadId,
+gross_amount:gross,
+share_percent:share,
+payable_amount:Number((gross*share/100).toFixed(2)),
+approved:false
+});
+
+if(error){toast(error.message);return}
+toast("Payout created.");
+await renderPayouts();
+}
+
+async function approvePayout(id){
+const {error}=await db.from("payouts").update({approved:true}).eq("id",id);
+if(error){toast(error.message);return}
+toast("Payout approved.");
+await renderPayouts();
+}
+
+async function togglePayoutPayment(id,status){
+const {error}=await db.from("payouts").update({payment_status:status}).eq("id",id);
+if(error){toast(error.message);return}
+toast("Payout payment status updated.");
+await renderPayouts();
+}
+
+/* AUTH STATE */
+db.auth.onAuthStateChange((event)=>{
+if(event==="SIGNED_OUT"){
+$("authScreen").classList.remove("hidden");
+$("app").classList.add("hidden");
+}
+});
+
 startApp();
 </script>
 </body>
